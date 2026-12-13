@@ -14,6 +14,15 @@ import {
 export function Navbar() {
   const [activePersonaTitle, setActivePersonaTitle] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const updateViewport = () => setIsDesktop(mq.matches);
+    updateViewport();
+    mq.addEventListener('change', updateViewport);
+    return () => mq.removeEventListener('change', updateViewport);
+  }, []);
 
   useEffect(() => {
     const syncPersona = () => {
@@ -95,8 +104,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="esun-btn-cta inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold no-underline"
           >
-            <span className="hidden sm:inline">前往玉山官網申請 API</span>
-            <span className="sm:hidden">申請 API</span>
+            <span>{isDesktop ? '前往玉山官網申請 API' : '申請 API'}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
 

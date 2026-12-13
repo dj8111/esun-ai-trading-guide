@@ -182,6 +182,9 @@ function ScenarioVisualCard({ scenarioId }: { scenarioId: ScenarioId }) {
   );
 }
 
+const STARTER_OPENING_PROMPT =
+  '請先閱讀資料夾裡的 README.md 與 references/getting-started.md，幫我檢查電腦環境並自動建好玉山證券 API 模擬測試專案。';
+
 /**
  * 第 4 屏：AI + 玉山 API 實戰場景演示（左側打字機 ＋ 右側純視覺成果卡片）
  */
@@ -190,6 +193,8 @@ export function SkillDemoPlayer() {
   const [phase, setPhase] = useState<'typing' | 'loading' | 'ready'>('ready');
   const [typedText, setTypedText] = useState(DEMO_SCENARIOS[0].prompt);
   const [copied, setCopied] = useState(false);
+  const [copiedStarter, setCopiedStarter] = useState(false);
+  const [downloadedPack, setDownloadedPack] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -217,9 +222,9 @@ export function SkillDemoPlayer() {
     timerRef.current = window.setTimeout(step, 50);
   };
 
-  /** 監聽問卷選出的身分，自動切換至最推薦的演示場景 */
+  /** 讀取與監聽問卷選出的身分，自動切換至最推薦的演示場景 */
   useEffect(() => {
-    const onPersonaUpdate = () => {
+    const syncScenarioFromPersona = () => {
       try {
         const raw = localStorage.getItem(QUIZ_STORAGE_KEY);
         if (!raw) return;
@@ -233,8 +238,9 @@ export function SkillDemoPlayer() {
       }
     };
 
-    window.addEventListener(PERSONA_CHANGE_EVENT, onPersonaUpdate);
-    return () => window.removeEventListener(PERSONA_CHANGE_EVENT, onPersonaUpdate);
+    syncScenarioFromPersona();
+    window.addEventListener(PERSONA_CHANGE_EVENT, syncScenarioFromPersona);
+    return () => window.removeEventListener(PERSONA_CHANGE_EVENT, syncScenarioFromPersona);
   }, []);
 
   useEffect(() => {
@@ -250,6 +256,16 @@ export function SkillDemoPlayer() {
       await navigator.clipboard.writeText(activeScenario.prompt);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // 忽略
+    }
+  };
+
+  const handleCopyStarterOpening = async () => {
+    try {
+      await navigator.clipboard.writeText(STARTER_OPENING_PROMPT);
+      setCopiedStarter(true);
+      window.setTimeout(() => setCopiedStarter(false), 1800);
     } catch {
       // 忽略
     }
@@ -293,12 +309,40 @@ export function SkillDemoPlayer() {
           <a
             href={withBase('/esun-ai-starter-pack.zip')}
             download="esun-ai-starter-pack.zip"
+            onClick={() => setDownloadedPack(true)}
             className="esun-btn-cta inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold no-underline"
           >
             <Download className="w-4 h-4" />
             下載 AI 懶人包 (.zip)
           </a>
         </div>
+      </div>
+
+      {/* 下載懶人包後的「開局第一句話」引導提示框 */}
+      <div
+        className="esun-card px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-all"
+        style={{
+          backgroundColor: downloadedPack ? '#FFF5F2' : '#F0F9F6',
+          borderColor: downloadedPack ? '#F37021' : '#A7F3D0',
+        }}
+      >
+        <div className="space-y-0.5 text-xs sm:text-sm">
+          <div className="font-bold" style={{ color: downloadedPack ? '#C2410C' : '#006B54' }}>
+            {downloadedPack
+              ? '已觸發下載！解壓縮放進專案資料夾後，對 AI 說出這句「開局第一句話」：'
+              : '下載懶人包後，對 AI 說出這句「開局第一句話」即可自動檢查環境：'}
+          </div>
+          <div className="text-[#22252A]">「{STARTER_OPENING_PROMPT}」</div>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleCopyStarterOpening}
+          className="esun-btn-green shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold border-0 cursor-pointer"
+        >
+          {copiedStarter ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+          {copiedStarter ? '已複製開局指令' : '複製開局第一句話'}
+        </button>
       </div>
 
       {/* 雙欄主要演示區 */}

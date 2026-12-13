@@ -139,7 +139,7 @@ export const PERSONA_PROFILES: Record<PersonaId, PersonaProfile> = {
     recommendation: '不用手寫程式！先透過對話把你的想法整理成規格書（見第 6 屏），再放入懶人包請 AI 執行。',
     nextStepLabel: '查看第 6 屏規格先行心法',
     nextStepTarget: '#safety-section',
-    recommendedScenarioId: 'telegram-monitor',
+    recommendedScenarioId: '0050-chart',
   },
   'code-has-idea': {
     id: 'code-has-idea',
