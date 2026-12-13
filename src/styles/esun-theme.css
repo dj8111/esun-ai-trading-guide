@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/**
+ * 玉山證券 AI + API 互動式量化新手村 - 品牌視覺規範
+ * 全站預設採用明亮淺色模式（Light Mode），對齊玉山證券官網調性
+ */
+:root {
+  color-scheme: light;
+
+  /* 品牌核心色碼 */
+  --esun-green: #009E73;        /* 玉山經典綠：導覽重點、互動按鈕、進度條、選中狀態 */
+  --esun-green-dark: #006B54;   /* 玉山深森林綠：Hover 狀態、角色卡頂部橫幅 */
+  --esun-mint: #E6F5F0;         /* 玉山薄荷淺綠：問卷選項選中底色 */
+  --esun-mint-soft: #F0F9F6;    /* 玉山柔和薄荷底：正面建議卡片底色 */
+  --esun-orange: #F37021;       /* 玉山暖陽橘紅：最高優先級 CTA 按鈕 */
+  --esun-orange-dark: #D95B10;  /* 暖陽橘 Hover 狀態 */
+  --esun-danger-border: #E85D04;/* 資安紅線警告框邊框 */
+  --esun-danger-bg: #FFF5F2;    /* 資安紅線警告框底色 */
+
+  /* 中性背景與文字 */
+  --esun-bg-page: #F7F9FA;      /* 頁面主背景：極淺霧灰 */
+  --esun-bg-card: #FFFFFF;      /* 卡片底色：純白 */
+  --esun-text-primary: #22252A; /* 主要文字：深炭灰 */
+  --esun-text-secondary: #64748B;/* 次要說明文字 */
+
+  /* 圓角規範 */
+  --esun-radius-card: 14px;
+  --esun-radius-btn: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--esun-bg-page);
+  color: var(--esun-text-primary);
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--esun-bg-page);
+  color: var(--esun-text-primary);
+}
+
+/* 統一純白圓角卡片樣式 */
+.esun-card {
+  background-color: var(--esun-bg-card);
+  border-radius: var(--esun-radius-card);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* 玉山經典綠主按鈕 */
+.esun-btn-green {
+  background-color: var(--esun-green);
+  color: #FFFFFF;
+  border-radius: var(--esun-radius-btn);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.esun-btn-green:hover {
+  background-color: var(--esun-green-dark);
+}
+
+/* 玉山暖陽橘高優先級 CTA 按鈕 */
+.esun-btn-cta {
+  background-color: var(--esun-orange);
+  color: #FFFFFF;
+  border-radius: var(--esun-radius-btn);
+  box-shadow: 0 4px 14px rgba(243, 112, 33, 0.26);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.esun-btn-cta:hover {
+  background-color: var(--esun-orange-dark);
+}

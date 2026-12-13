@@ -1,0 +1,308 @@
+---
+/**
+ * 一頁式主頁面（7 大視覺區塊由上而下捲動流）
+ * 依序組裝：Navbar -> 第1屏 Hero -> 第2屏能力與環境 -> 第3屏問卷 -> 第4屏演示 -> 第5屏申請路線 -> 第6屏協作與資安 -> 第7屏免責頁尾
+ */
+import '../styles/esun-theme.css';
+import { Navbar } from '../components/Navbar';
+import { ScrollQuiz } from '../components/ScrollQuiz';
+import { SkillDemoPlayer } from '../components/SkillDemoPlayer';
+import { ApplyTimeline } from '../components/ApplyTimeline';
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>玉山證券 AI + API 互動式量化新手村</title>
+    <meta
+      name="description"
+      content="不用自己敲程式碼！用 AI 對話駕馭玉山證券 API，打造專屬看盤與交易助手。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F9FA] text-[#22252A] antialiased">
+    <!-- 頂部浮動導覽列 -->
+    <Navbar client:load />
+
+    <main>
+      <!-- =========================================================
+           第 1 屏：首屏主視覺與雙入口（Hero Section）
+           ========================================================= -->
+      <section
+        id="hero-section"
+        class="py-14 sm:py-20"
+        style="background: radial-gradient(circle at 85% 15%, rgba(0, 158, 115, 0.09), transparent 45%), radial-gradient(circle at 12% 85%, rgba(243, 112, 33, 0.07), transparent 40%);"
+      >
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+          <span
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold"
+            style="background-color: #E6F5F0; color: #006B54;"
+          >
+            玉山證券 AI + API 互動式量化新手村
+          </span>
+
+          <h1 class="text-3xl sm:text-5xl font-bold text-[#22252A] leading-tight tracking-tight m-0">
+            不用自己敲程式碼！
+            <br />
+            用 <span style="color: #009E73;">AI 對話</span> 駕馭玉山證券 API
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto leading-relaxed m-0">
+            打造專屬看盤與交易助手。放入官方認證與 AI 懶人包，從 30 秒分流測驗或實戰演示立即開始。
+          </p>
+
+          <!-- 雙行動入口按鈕 -->
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a
+              href="#quiz-section"
+              class="esun-btn-cta inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-bold no-underline"
+            >
+              30 秒測出你的 AI 交易起點
+            </a>
+            <a
+              href="#demo-section"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-[8px] text-sm sm:text-base font-bold no-underline bg-white border-2 transition-colors hover:bg-[#F0F9F6]"
+              style="border-color: #009E73; color: #006B54;"
+            >
+              直接看 AI 實戰演示
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 2 屏：玉山證券 API 能力與硬體環境邊界（4 張極簡圖解卡）
+           ========================================================= -->
+      <section id="capabilities-section" class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+          <div class="text-center space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+              開始前先看懂：玉山 API 能力與環境邊界
+            </h2>
+            <p class="text-sm sm:text-base text-[#64748B] m-0">
+              用 4 張圖解卡快速建立正確預期，不走冤枉路
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- 卡片 1：四大核心功能 -->
+            <div class="esun-card p-6 space-y-3">
+              <div
+                class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold"
+                style="background-color: #009E73;"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#22252A] m-0">四大核心功能</h3>
+              <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+                <strong>證券交易</strong>（委託/刪改）、<strong>帳務查詢</strong>（庫存/交割）、<strong>證券行情</strong>（即時/歷史）、<strong>期貨行情</strong>（即時報價）。
+              </p>
+            </div>
+
+            <!-- 卡片 2：作業系統限制 -->
+            <div class="esun-card p-6 space-y-3">
+              <div
+                class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold"
+                style="background-color: #006B54;"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#22252A] m-0">作業系統限制</h3>
+              <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+                API 套件僅支援在 <strong>個人電腦（Windows / Linux / macOS）</strong> 或雲端電腦環境運行。
+              </p>
+            </div>
+
+            <!-- 卡片 3：不支援手機直連 -->
+            <div class="esun-card p-6 space-y-3" style="border-color: #FDBA74; background-color: #FFFDFB;">
+              <div
+                class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold"
+                style="background-color: #F37021;"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#22252A] m-0">不支援手機直連</h3>
+              <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+                受限於金融級 <strong>數位憑證（CA）驗證機制</strong>，無法直接在手機上安裝運行 API 套件。
+              </p>
+            </div>
+
+            <!-- 卡片 4：手機遠端操作解法 -->
+            <div class="esun-card p-6 space-y-3" style="background-color: #F0F9F6; border-color: #A7F3D0;">
+              <div
+                class="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold"
+                style="background-color: #009E73;"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#006B54] m-0">手機遠端操作解法</h3>
+              <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                讓程式常駐於家用電腦或雲端主機（VPS / Colab），手機透過 <strong>遠端桌面</strong> 或串接 <strong>Telegram 機器人</strong> 即可隨時收通知與控制。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 3 屏：互動式客群分流問卷（橫向滑動 4 題 ＋ 通關煙火）
+           ========================================================= -->
+      <section id="quiz-section" class="py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="text-center space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+              30 秒測出你的專屬學習起點
+            </h2>
+            <p class="text-sm sm:text-base text-[#64748B] m-0">
+              回答 4 道白話問題即可獲得推薦路線，也可以直接點擊上方身分標籤切換檢視
+            </p>
+          </div>
+
+          <ScrollQuiz client:load />
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 4 屏：AI + 玉山 API 實戰場景演示（無程式碼、純對話＋視覺成果）
+           ========================================================= -->
+      <section id="demo-section" class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+              AI + 玉山 API 實戰場景演示
+            </h2>
+            <p class="text-sm sm:text-base text-[#64748B] m-0">
+              不放繁雜程式碼！把 4 份懶人包放進電腦資料夾，直接看 AI 如何透過一句白話產出視覺化結果
+            </p>
+          </div>
+
+          <SkillDemoPlayer client:load />
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 5 屏：玉山證券 API 申請與模擬測試通關路線（4 階段互動步驟卡）
+           ========================================================= -->
+      <section id="apply-section" class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+              玉山 API 申請與模擬測試 4 階段路線
+            </h2>
+            <p class="text-sm sm:text-base text-[#64748B] m-0">
+              清楚區分「玉山官網任務」與「本地 AI 任務」，依序通關最安心
+            </p>
+          </div>
+
+          <ApplyTimeline client:load />
+        </div>
+      </section>
+
+      <!-- =========================================================
+           第 6 屏：AI 工具協作規範與資安紅線（雙欄對照警示區）
+           ========================================================= -->
+      <section id="safety-section" class="py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="text-center space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+              AI 協作心法與不可觸碰的資安紅線
+            </h2>
+            <p class="text-sm sm:text-base text-[#64748B] m-0">
+              讓 AI 成為最強副駕駛，同時守住帳戶與憑證安全
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 左欄：AI 開發正確協作心法（玉山綠邊框 #009E73） -->
+            <div
+              class="esun-card p-6 sm:p-7 space-y-4"
+              style="border: 2px solid #009E73; background-color: #F0F9F6;"
+            >
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#009E73] text-white">
+                AI 開發正確協作心法
+              </div>
+
+              <div class="space-y-4">
+                <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
+                  <h3 class="text-base font-bold text-[#006B54] m-0">1. 規格先行（Spec-Driven）</h3>
+                  <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                    在還沒確定開發細節前，先透過與 AI 逐步對話把想法具象化成規格書，逐步修正後再請 AI 實作。
+                  </p>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
+                  <h3 class="text-base font-bold text-[#006B54] m-0">2. 模型差異與模擬驗證</h3>
+                  <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                    不同 AI 模型（免費版與付費版）產出的結果可能不同，AI 雖能加速開發，但<strong>每項功能都必須在模擬環境中逐一確認交易狀態</strong>，嚴防實盤風險。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右欄：高風險資安紅線警告（暖陽橘紅邊框 #E85D04 ＋ #FFF5F2 底色） -->
+            <div
+              class="esun-card p-6 sm:p-7 space-y-4"
+              style="border: 2px solid #E85D04; background-color: #FFF5F2;"
+            >
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold text-white"
+                style="background-color: #E85D04;"
+              >
+                高風險資安紅線警告
+              </div>
+
+              <h3 class="text-lg font-bold text-[#9A3412] m-0">
+                嚴禁透過第三方雲端機器人託管憑證與設定檔
+              </h3>
+
+              <p class="text-sm sm:text-base text-[#22252A] m-0 leading-relaxed">
+                明確提醒：<strong>不建議使用 Musec、Grok Bot 或任何第三方雲端對話機器人，直接將設定檔（<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">config.ini</code> / <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.env</code>）、帳號密碼或 <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.p12</code> 數位憑證上傳託管在上面</strong>，避免憑證外洩與未授權交易風險。
+              </p>
+
+              <div class="bg-white rounded-xl p-4 border border-orange-200 text-sm text-[#9A3412] font-medium">
+                敏感憑證與密碼務必僅存放於個人受控電腦或私人主機中，由官方 SDK 於本機加密讀取。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         第 7 屏：常駐合規免責聲明頁尾（Footer）
+         ========================================================= -->
+    <footer class="bg-slate-900 text-slate-300 mt-10 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs sm:text-sm">
+        <p class="m-0 text-slate-100 font-medium leading-relaxed">
+          本網站所有教學內容、AI 提示詞與模擬展示僅供程式開發教學與技術交流使用，不構成任何證券投資建議或代客操作；不同 AI 模型產出結果可能存在差異，使用者須於模擬環境充分驗證交易狀態並自行承擔實盤風險。所有真實開戶、API 權限申請與交易委託均於玉山證券官方系統執行。
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800 text-slate-400">
+          <span>玉山證券 AI + API 互動式量化新手村</span>
+          <a
+            href="https://www.esunsec.com.tw/trading-platforms/api-trading/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#5EEAD4] no-underline hover:underline"
+          >
+            前往玉山證券官方 API 頁面 →
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

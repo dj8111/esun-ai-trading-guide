@@ -1,0 +1,74 @@
+# 玉山證券程式交易 API（E.SUN Securities Trade & Market Data API）
+
+> 玉山證券官方程式交易與即時行情 API 精簡索引（`llms.txt`）。涵蓋新版交易 SDK（`esun_trade` / `@esun/trade` v2.2.0+）與行情 SDK（`esun_marketdata` / `@esun/marketdata` v2.2.0+），支援 Python 3.7-3.13 與 Node.js 16+。查閱完整方法簽章、欄位定義、速率限制與錯誤代碼，請搭配 `llms-full.txt`。
+
+## 首次使用資安與免責聲明
+
+- **機密資訊僅限本機存取**：`config.ini`、`.p12` 憑證與帳號／憑證密碼皆僅存於您的本機環境，由玉山證券官方 SDK 於本機讀取並進行加密驗章，**不會上傳至 AI 模型或任何第三方主機**。請勿將上述檔案或明文金鑰貼入 AI 對話框，亦請加入 `.gitignore` 避免誤傳至版本控制系統。
+- **防範不明來源程式碼**：請務必僅透過玉山證券官方「SDK 下載」頁面取得 `.whl`／`.tgz` 套件，切勿安裝來源不明的程式或擴充套件。若對第三方程式碼或腳本有疑慮，執行前可先請 AI 協助進行靜態資安掃描，確認無外傳憑證、異常連線或惡意語法。
+- **免責聲明**：本技能包與相關範例程式碼僅供程式開發與技術研究參考，**不構成任何投資建議**，亦不會在未經您明確授權與確認的情況下進行任何交易。實際下單前請務必先於模擬環境測試，所有交易決策與風險皆由使用者自行承擔。
+
+## 核心規範與版本遷移
+
+- [官方文件首頁](https://www.esunsec.com.tw/trading-platforms/api-trading/): 玉山程式交易 API 總覽與快速範例
+- [事前準備與開通流程](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/prerequisites/): 憑證申請（`.p12`）、同意書簽署、IP 白名單、`config.ini` 設定與模擬下單
+- [SDK 下載與版本說明](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/download/download-sdk/): Windows / macOS / Linux 本地 `.whl` 與 `.tgz` 下載（舊版 `< 2.2.0` 已停用或降權）
+- [交易 SDK 遷移指南](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/migration_guide/): 從 `fugle_trade` / `@fugle/trade` 遷移至 `esun_trade` / `@esun/trade`
+- [行情 SDK 遷移指南](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/migration_guide/): 從 `fugle_marketdata`（API Key）遷移至 `esun_marketdata`（`config.ini` + `login()`）
+
+## 交易 API（`esun_trade` / `@esun/trade`）
+
+- [交易 API 簡介](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/intro/): 交易、帳務管理與模擬環境概述
+- [Python SDK 完整參考](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/reference/python/):
+  - 登入與資訊: `login()`, `reset_password()`, `certinfo()`, `get_key_info()`, `get_trade_status()`
+  - 委託操作: `place_order()`, `modify_price()`, `cancel_order()`, `get_order_results()`, `get_order_results_by_date()`
+  - 市場與校時: `get_market_status()`, `get_machine_time()`
+  - 帳務查詢: `get_transactions()`, `get_transactions_by_date()`, `get_inventories()`, `get_balance()`, `get_settlements()`
+  - 主動回報: `@sdk.on('order')`, `@sdk.on('dealt')`, `@sdk.on('error')`, `connect_websocket()`
+  - 物件與常數: `OrderObject`, `OrderResult`, `Action`, `APCode`, `Trade`, `PriceFlag`, `BSFlag`, `KeyScope`, `NotifyAck`, `NotifyDealt`
+- [Node.js SDK 完整參考](https://developer.fugle.tw/docs/trading/reference/nodejs/): `EsunTrade` (`@esun/trade`), `login()`, `logout()`, `placeOrder()`, `getOrders()`, `replacePrice()`, `replaceQuantity()`, `replaceOrder()`, `cancelOrder()`, `getHistoricalOrders()`, `getTransactions()`, `getInventories()`, `getSettlements()`, `getBalance()`, `streamer` (`order` / `trade` 事件)
+- [交易使用限制（Rate Limits）](https://developer.fugle.tw/docs/trading/reference/rate_limit/): 登入 10次/分・300次/日；下單 20次/秒・2000次/日；庫存/委託/成交 12次/分；交割款 3次/分；餘額每 3 分鐘 1 次
+- [交易錯誤代碼總表](https://developer.fugle.tw/docs/trading/reference/error_codes/): `AG*`（系統/委託）、`AGA*`/`AWA*`（驗證/IP/時間）、`AGR*`（限流）、`C*`（憑證）、`AW*`/`A*`（查詢範圍與格式）、`O00001-O00017`（下單檢核）
+
+## 證券行情 API（`esun_marketdata` -> `stock`）
+
+- [證券行情簡介](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/intro/): Web API 與 WebSocket 服務說明
+- [行情速率限制](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/rate-limit/): 日內 600/min、快照 600/min、歷史 60/min、WebSocket 300 訂閱 / 2 連線
+- 日內行情 REST（`sdk.rest_client.stock.intraday`）:
+  - [Intraday Ticker](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/http-api/intraday/ticker/): 基本資料、漲跌停價、當沖/注意/處置狀態與 `securityType` 證券別代碼
+  - [Intraday Quote](https://developer.fugle.tw/docs/data/http-api/intraday/quote/): 即時報價、最佳五檔（價 `0` 為市價）、內外盤與試撮/漲跌停旗標
+  - `tickers`, `candles`, `trades`, `volumes`: 清單、當日 K 線、成交明細、分價量表
+- 行情快照 REST（`sdk.rest_client.stock.snapshot`）:
+  - [Snapshot Quotes](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/http-api/snapshot/quotes/): 全市場快照（`TSE` / `OTC` / `ESB` / `TIB` / `PSB`）
+  - [Snapshot Movers](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/http-api/snapshot/movers/): 漲跌幅排行
+  - [Snapshot Actives](https://developer.fugle.tw/docs/data/http-api/snapshot/actives/): 成交量/成交值排行
+- 歷史行情 REST（`sdk.rest_client.stock.historical`）:
+  - [Historical Candles](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/http-api/historical/candles/): 歷史 K 線（單次最長 1 年；分 K 不支援 `from`/`to` 僅回傳近 5 日）
+  - [Historical Stats](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/http-api/historical/stats/): 近 52 週高低點統計
+- 證券即時串流 WebSocket（`sdk.websocket_client.stock`）:
+  - [WebSocket 開始使用](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/websocket-api/getting-started/): 連線、30 秒 Heartbeat、單筆/批次訂閱與 `intradayOddLot` 盤中零股
+  - [Aggregates 頻道](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data/websocket-api/market-data-channels/aggregates/): 聚合報價與五檔；另支援 `trades`, `candles`, `books`, `indices`
+
+## 期貨選擇權行情 API（`esun_marketdata` -> `futopt`）
+
+- [期貨行情簡介](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data-future/intro/): 期權 REST 與 WebSocket 概述
+- [期權日內 K 線](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/market-data-future/http-api/intraday/candles/): `sdk.rest_client.futopt.intraday`（`products`, `tickers`, `ticker`, `quote`, `candles`, `trades`, `volumes`），夜盤加 `session='afterhours'`
+- 期權 WebSocket（`sdk.websocket_client.futopt`）: 支援 `trades`, `candles`, `books`, `aggregates` 頻道
+
+## AI 快速防呆摘要
+
+- 必用 `esun_trade` 與 `esun_marketdata`（v2.2.0+），勿用已停用之 `fugle_trade` 或舊版 `RestClient(api_key=...)`。
+- 非限價單（`Market` / `LimitUp` / `LimitDown` / `Flat`）之 `price` 必須填 `None`；改價僅限 ROD 限價單，預約單不可改單。
+- 整股與盤後定價單位為「張」（1-499）；零股為「股」（1-999）；興櫃為「股」（1-999 或 1000 倍數至 499000）。
+- 嚴禁將 `.p12` 憑證、登入密碼或 `config.ini` 明文金鑰寫入程式碼或提交至版本控制。
+
+## 技能包附屬資源
+
+- `references/getting-started.md`: 零基礎安裝指南（事前準備清單、需安裝項目與 Windows/macOS/Linux 環境建置）
+- `references/llms-full.txt`: 完整 Python 與 Node.js 方法簽章、JSON 回傳範例、列舉表、速率限制與錯誤代碼
+- `references/skill-tests.md`: 10 題 AI 回歸測試題庫
+- `scripts/search_docs.py`: 關鍵字／錯誤碼快速檢索工具
+- `scripts/audit_esun_code.py`: 舊版遷移與安全性靜態掃描腳本
+- `scripts/check_env.py`: 本機 Python / SDK 版本與憑證路徑健檢腳本
+- `assets/ws_reconnect_template.py`: WebSocket 心跳監測與斷線重連範本
+- `assets/safe_execution_guard.py`: 雙金鑰隔離與下單前防呆檢核範本
