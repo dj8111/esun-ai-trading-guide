@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/SkillDemoPlayer.tsx": {
-    "mtime": 1797156005.4519136,
-    "seen": 1797156026.0861893,
-    "ast_hash": "45219caf75de3cf9911bd9691f59b7e9",
+    "mtime": 1797246368.661614,
+    "seen": 1797246414.4047196,
+    "ast_hash": "2ba16d3ca560578e4dff151dca201197",
     "semantic_hash": ""
   },
   "src/components/VideoModal.tsx": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "src/data/demoScenarios.ts": {
-    "mtime": 1797154649.0466368,
-    "seen": 1797155012.4521985,
-    "ast_hash": "1704c10d54d89e337b9dbbb4f6f717c0",
+    "mtime": 1797246341.8980603,
+    "seen": 1797246414.4047196,
+    "ast_hash": "1046d88219801bcd44c91af4b0cd80b0",
     "semantic_hash": ""
   },
   "src/data/quizConfig.ts": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1797156005.184275,
-    "seen": 1797156026.0861893,
-    "ast_hash": "40c25fb21a5c9ce8fca2702cab3a5ed7",
+    "mtime": 1797246389.0686755,
+    "seen": 1797246414.4047196,
+    "ast_hash": "b39ab87ff8e21cb5fe7a5fc94c26b2b8",
     "semantic_hash": ""
   },
   "tsconfig.json": {

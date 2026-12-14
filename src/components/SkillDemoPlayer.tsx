@@ -286,6 +286,10 @@ function ScenarioVisualCard({ scenarioId }: { scenarioId: ScenarioId }) {
         </span>
       </div>
 
+      <div className="rounded-xl px-3.5 py-2.5 text-xs bg-[#FFF5F2] border border-orange-200 text-[#9A3412]">
+        <strong>前置步驟：</strong>若要透過 Telegram 接收通知或控制，需先向官方 <code className="font-mono bg-white px-1 rounded">@BotFather</code> 建立機器人並完成個人 <code className="font-mono bg-white px-1 rounded">Chat ID</code> 綁定（可請 AI 逐步引導設定）。
+      </div>
+
       <div className="space-y-2.5 text-xs sm:text-sm">
         <div className="max-w-[88%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 p-3 shadow-2xs">
           <div className="font-bold text-[#C2410C] mb-1">到價警示通知</div>
@@ -317,7 +321,7 @@ const STARTER_OPENING_PROMPT =
  * 第 4 屏：AI + 玉山 API 實戰場景演示（左側打字機 ＋ 右側純視覺成果卡片）
  */
 export function SkillDemoPlayer() {
-  const [activeId, setActiveId] = useState<ScenarioId>('inventory-pnl');
+  const [activeId, setActiveId] = useState<ScenarioId>(DEMO_SCENARIOS[0].id);
   const [phase, setPhase] = useState<'typing' | 'loading' | 'ready'>('ready');
   const [typedText, setTypedText] = useState(DEMO_SCENARIOS[0].prompt);
   const [copied, setCopied] = useState(false);
