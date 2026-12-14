@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/components/Navbar.tsx": {
-    "mtime": 1797153640.3679144,
-    "seen": 1797155012.4521985,
-    "ast_hash": "13d985f1bea37378c275f6be87ba19f7",
+    "mtime": 1797155965.8249247,
+    "seen": 1797156026.0861893,
+    "ast_hash": "cd27b4a3eacdd9ab24b9aa31b4e9af31",
     "semantic_hash": ""
   },
   "src/components/ScrollQuiz.tsx": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/SkillDemoPlayer.tsx": {
-    "mtime": 1797154649.3703523,
-    "seen": 1797155012.4521985,
-    "ast_hash": "3d51ae65745c00b1b20cc5203c41ddde",
+    "mtime": 1797156005.4519136,
+    "seen": 1797156026.0861893,
+    "ast_hash": "45219caf75de3cf9911bd9691f59b7e9",
     "semantic_hash": ""
   },
   "src/components/VideoModal.tsx": {
@@ -66,15 +66,15 @@
     "semantic_hash": ""
   },
   "src/data/quizConfig.ts": {
-    "mtime": 1797153619.101076,
-    "seen": 1797155012.4521985,
-    "ast_hash": "ec5d3a5277f11669915bcaecaa718d01",
+    "mtime": 1797155966.0842707,
+    "seen": 1797156026.0861893,
+    "ast_hash": "4330ced4e8035979cb439bc757512463",
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1797153695.493011,
-    "seen": 1797155012.4521985,
-    "ast_hash": "5e21d66f438914a79d3cc8a8335c2a03",
+    "mtime": 1797156005.184275,
+    "seen": 1797156026.0861893,
+    "ast_hash": "40c25fb21a5c9ce8fca2702cab3a5ed7",
     "semantic_hash": ""
   },
   "tsconfig.json": {

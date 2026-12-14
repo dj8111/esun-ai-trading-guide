@@ -2,7 +2,12 @@
  * 第 4 屏：AI + 玉山 API 實戰場景演示資料（純對話與視覺成果，不含大塊程式碼）
  */
 
-export type ScenarioId = 'inventory-pnl' | '0050-chart' | 'telegram-monitor';
+export type ScenarioId =
+  | 'inventory-pnl'
+  | '0050-chart'
+  | 'telegram-monitor'
+  | 'etf-lookthrough'
+  | 'buying-power';
 
 export interface DemoScenario {
   id: ScenarioId;
@@ -59,6 +64,26 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     loadingText: 'AI 正在讀取 WebSocket 即時報價與 Telegram 通知規範...',
     refineHint: '想防洗版？可繼續對 AI 說：「請加上 15 分鐘內只通知一次的冷卻時間，並只允許我的帳號 ID 回覆。」',
     videoTitle: '場景三教學短片：手機 Telegram 監控與遠端查詢',
+    youtubeId: '',
+  },
+  {
+    id: 'etf-lookthrough',
+    tabLabel: '場景四：庫存 ETF 穿透與事件影響',
+    badge: '進階風險透視',
+    prompt: '幫我把庫存裡的 ETF 成分股全部拆開，合併計算每檔成分股的真實庫存占比，並模擬「台積電下跌 5%」對總損益的影響。',
+    loadingText: 'AI 正在讀取庫存明細並拆解 ETF 成分股權重...',
+    refineHint: '想試算其他事件？可繼續對 AI 說：「請改為試算聯電或金融股族群全面下跌 3% 時的總資產變動。」',
+    videoTitle: '場景四教學短片：ETF 穿透分析與事件壓力測試',
+    youtubeId: '',
+  },
+  {
+    id: 'buying-power',
+    tabLabel: '場景五：銀行餘額與真實購買力',
+    badge: '交割防呆試算',
+    prompt: '幫我讀取玉山銀行帳戶餘額與最近兩日的交割金額，扣除今天待交割款項後，算出我現在真正可以下單的購買力。',
+    loadingText: 'AI 正在讀取銀行餘額與 T+1 / T+2 交割款明細...',
+    refineHint: '想加上安全緩衝？可繼續對 AI 說：「請幫我預留 5 萬元備用金，超過可用購買力時自動鎖定下單。」',
+    videoTitle: '場景五教學短片：銀行餘額＋交割款＝真實購買力',
     youtubeId: '',
   },
 ];

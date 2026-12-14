@@ -8,6 +8,8 @@ import {
   FileText,
   Film,
   FolderOpen,
+  Landmark,
+  Layers,
   Loader2,
   Play,
   Send,
@@ -34,6 +36,7 @@ import { VideoModal } from './VideoModal';
  * 右側純視覺成果卡片（完全不放程式碼）
  */
 function ScenarioVisualCard({ scenarioId }: { scenarioId: ScenarioId }) {
+  const [shockEvent, setShockEvent] = useState<'tsmc-down' | 'ai-up'>('tsmc-down');
   if (scenarioId === 'inventory-pnl') {
     const holdings = [
       { code: '2330', name: '台積電', ratio: '52%', pnl: '+24,800', pct: '+6.4%' },
@@ -141,6 +144,131 @@ function ScenarioVisualCard({ scenarioId }: { scenarioId: ScenarioId }) {
               最高 196.80
             </text>
           </svg>
+        </div>
+      </div>
+    );
+  }
+
+  if (scenarioId === 'etf-lookthrough') {
+    const constituents = [
+      { code: '2330', name: '台積電（直投 + 0050 穿透）', weight: '42.6%', value: 'NT$ 547,200' },
+      { code: '2317', name: '鴻海（0050 + 00878 穿透）', weight: '8.4%', value: 'NT$ 107,900' },
+      { code: '2454', name: '聯發科（0050 + 00878 穿透）', weight: '7.1%', value: 'NT$ 91,200' },
+      { code: '2881/2882', name: '金融族群合計（ETF 穿透）', weight: '14.5%', value: 'NT$ 186,250' },
+    ];
+    const isDown = shockEvent === 'tsmc-down';
+    return (
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-bold text-[#006B54]">
+            穿透拆解後：真實前四大成分股曝險（已合併 0050 / 00878）
+          </div>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShockEvent('tsmc-down')}
+              className="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer"
+              style={{
+                backgroundColor: isDown ? '#FFF5F2' : '#FFFFFF',
+                borderColor: isDown ? '#E85D04' : '#CBD5E1',
+                color: isDown ? '#C2410C' : '#64748B',
+              }}
+            >
+              事件：台積電 -5%
+            </button>
+            <button
+              type="button"
+              onClick={() => setShockEvent('ai-up')}
+              className="px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer"
+              style={{
+                backgroundColor: !isDown ? '#F0F9F6' : '#FFFFFF',
+                borderColor: !isDown ? '#009E73' : '#CBD5E1',
+                color: !isDown ? '#006B54' : '#64748B',
+              }}
+            >
+              事件：AI 供應鏈 +6%
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          {constituents.map((item) => (
+            <div
+              key={item.code}
+              className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-[#F7F9FA] text-xs sm:text-sm"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-bold text-[#22252A] shrink-0">{item.code}</span>
+                <span className="text-[#64748B] truncate">{item.name}</span>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0 tabular-nums">
+                <span className="text-xs text-[#64748B]">{item.value}</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#E6F5F0] text-[#006B54] font-bold text-xs">
+                  {item.weight}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div
+          className="rounded-xl p-3.5 border text-xs sm:text-sm"
+          style={{
+            backgroundColor: isDown ? '#FFF5F2' : '#F0F9F6',
+            borderColor: isDown ? '#FDBA74' : '#A7F3D0',
+            color: isDown ? '#9A3412' : '#006B54',
+          }}
+        >
+          <strong>事件損益試算結果：</strong>
+          {isDown
+            ? '若台積電單日下跌 5%，因你直投加上 0050 成分股合計占比達 42.6%，總庫存預估影響約 -27,360 元（-2.13%）。'
+            : '若半導體與 AI 供應鏈上漲 6%，合計相關成分股占比達 58.1%，總庫存預估增加約 +44,770 元（+3.48%）。'}
+        </div>
+      </div>
+    );
+  }
+
+  if (scenarioId === 'buying-power') {
+    return (
+      <div className="space-y-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="rounded-xl bg-[#F7F9FA] border border-slate-200 p-3">
+            <div className="text-xs text-[#64748B]">銀行帳戶餘額</div>
+            <div className="text-base font-bold text-[#22252A] tabular-nums mt-0.5">
+              NT$ 420,000
+            </div>
+          </div>
+          <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+            <div className="text-xs text-[#006B54]">明日交割應收（T+1）</div>
+            <div className="text-base font-bold text-[#009E73] tabular-nums mt-0.5">
+              + NT$ 85,000
+            </div>
+          </div>
+          <div className="rounded-xl bg-orange-50 border border-orange-200 p-3">
+            <div className="text-xs text-[#C2410C]">今日待交割扣除</div>
+            <div className="text-base font-bold text-[#E85D04] tabular-nums mt-0.5">
+              - NT$ 135,000
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="rounded-xl p-4 border-2 flex flex-wrap items-center justify-between gap-3"
+          style={{ backgroundColor: '#F0F9F6', borderColor: '#009E73' }}
+        >
+          <div>
+            <div className="text-xs font-bold text-[#006B54]">扣除今日交割後・實際可用購買力</div>
+            <div className="text-2xl font-bold text-[#006B54] tabular-nums mt-0.5">
+              NT$ 370,000
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#009E73] text-white">
+            交割安全水位正常
+          </span>
+        </div>
+
+        <div className="rounded-xl p-3 text-xs sm:text-sm text-[#64748B] bg-[#F7F9FA] border border-slate-200">
+          <strong>AI 計算明細：</strong>銀行餘額 420,000 + T+1 應收 85,000 − 今日待交割 135,000 = <strong>370,000 元</strong>（已主動扣除今日待扣款項，避免誤判餘額導致違約交割）。
         </div>
       </div>
     );
@@ -432,6 +560,8 @@ export function SkillDemoPlayer() {
               {activeScenario.id === 'inventory-pnl' && <Wallet className="w-4 h-4 text-[#009E73]" />}
               {activeScenario.id === '0050-chart' && <TrendingUp className="w-4 h-4 text-[#009E73]" />}
               {activeScenario.id === 'telegram-monitor' && <Bot className="w-4 h-4 text-[#009E73]" />}
+              {activeScenario.id === 'etf-lookthrough' && <Layers className="w-4 h-4 text-[#009E73]" />}
+              {activeScenario.id === 'buying-power' && <Landmark className="w-4 h-4 text-[#009E73]" />}
               <span>AI 實際產出成果畫面</span>
             </div>
 
