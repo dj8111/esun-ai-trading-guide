@@ -119,8 +119,8 @@ export function ApplyTimeline() {
         })}
       </div>
 
-      {/* 4 階段卡片詳細呈現 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* 4 階段卡片並列四排詳細呈現 */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {APPLY_STEPS.map((item) => {
           const isActive = activeStep === item.step;
           const isOfficial = item.zone === 'official';
@@ -128,7 +128,7 @@ export function ApplyTimeline() {
             <div
               key={item.step}
               onClick={() => setActiveStep(item.step)}
-              className="esun-card p-6 flex flex-col justify-between gap-4 cursor-pointer transition-all"
+              className="esun-card p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all"
               style={{
                 borderColor: isActive ? '#009E73' : '#E2E8F0',
                 borderWidth: isActive ? '2px' : '1px',
