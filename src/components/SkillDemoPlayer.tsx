@@ -10,7 +10,9 @@ import {
   FolderOpen,
   Landmark,
   Layers,
+  LayoutGrid,
   Loader2,
+  MousePointerClick,
   Play,
   Send,
   Sparkles,
@@ -314,13 +316,128 @@ function ScenarioVisualCard({ scenarioId }: { scenarioId: ScenarioId }) {
   );
 }
 
+type FixedActionId = '0050-chart' | 'inventory-pnl' | 'etf-lookthrough' | 'buying-power' | 'order-preview';
+
+const FIXED_BUTTONS: { id: FixedActionId; label: string; desc: string }[] = [
+  { id: '0050-chart', label: '查詢 0050 走勢圖', desc: '固定抓日內 K 線並標高低點' },
+  { id: 'inventory-pnl', label: '查詢庫存與損益', desc: '固定讀取目前持股與未實現損益' },
+  { id: 'etf-lookthrough', label: 'ETF 成分股穿透', desc: '固定拆解持股成分與壓力試算' },
+  { id: 'buying-power', label: '銀行餘額購買力', desc: '固定計算扣除今日交割可用額度' },
+  { id: 'order-preview', label: '模擬下單送出確認', desc: '固定格式：買進 0050 零股檢核' },
+];
+
+/**
+ * 固定介面模式：點選左側固定功能按鈕，右側立即依循固定流程顯示對應畫面
+ */
+function FixedUiPanel() {
+  const [selectedBtn, setSelectedBtn] = useState<FixedActionId>('0050-chart');
+  const [orderSubmitted, setOrderSubmitted] = useState(false);
+
+  return (
+    <div className="esun-card overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* 左側：固定功能按鈕列 */}
+        <div className="lg:col-span-4 p-5 sm:p-6 bg-[#F7F9FA] border-b lg:border-b-0 lg:border-r border-slate-200 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#C2410C]">
+            <MousePointerClick className="w-4 h-4 text-[#F37021]" />
+            <span>固定介面操作面板（點擊按鍵執行）</span>
+          </div>
+
+          <div className="grid gap-2">
+            {FIXED_BUTTONS.map((btn) => {
+              const active = selectedBtn === btn.id;
+              return (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedBtn(btn.id);
+                    setOrderSubmitted(false);
+                  }}
+                  className="w-full text-left px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer"
+                  style={{
+                    backgroundColor: active ? '#F37021' : '#FFFFFF',
+                    borderColor: active ? '#F37021' : '#E2E8F0',
+                    color: active ? '#FFFFFF' : '#22252A',
+                  }}
+                >
+                  <div className="font-bold text-sm">{btn.label}</div>
+                  <div
+                    className="text-xs mt-0.5"
+                    style={{ color: active ? '#FFF7ED' : '#64748B' }}
+                  >
+                    {btn.desc}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 右側：固定按鈕對應顯示畫面 */}
+        <div className="lg:col-span-8 p-5 sm:p-6 bg-white space-y-4">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <span className="font-bold text-sm sm:text-base text-[#22252A]">
+              固定功能執行畫面：{FIXED_BUTTONS.find((b) => b.id === selectedBtn)?.label}
+            </span>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFF4ED] text-[#C2410C]">
+              依循固定流程作業
+            </span>
+          </div>
+
+          {selectedBtn === 'order-preview' ? (
+            <div className="rounded-xl border border-slate-200 bg-[#F7F9FA] p-5 space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+                <div className="bg-white p-3 rounded-lg border border-slate-200">
+                  <div className="text-[#64748B]">交易標的</div>
+                  <div className="font-bold text-[#22252A] mt-0.5">0050 元大台灣50</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg border border-slate-200">
+                  <div className="text-[#64748B]">買賣別 / 盤別</div>
+                  <div className="font-bold text-red-600 mt-0.5">買進（盤中零股）</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg border border-slate-200">
+                  <div className="text-[#64748B]">委託價格 / 股數</div>
+                  <div className="font-bold text-[#22252A] mt-0.5">195.00 × 50 股</div>
+                </div>
+                <div className="bg-white p-3 rounded-lg border border-slate-200">
+                  <div className="text-[#64748B]">單筆金額檢核</div>
+                  <div className="font-bold text-[#009E73] mt-0.5">9,750 元（安全）</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setOrderSubmitted(true)}
+                  className="esun-btn-cta px-4 py-2 text-xs sm:text-sm font-bold border-0 cursor-pointer"
+                >
+                  {orderSubmitted ? '已送出模擬委託單' : '送出模擬委託測試'}
+                </button>
+                {orderSubmitted && (
+                  <span className="text-xs sm:text-sm font-semibold text-[#006B54]">
+                    模擬委託成功（單號 #SIM-00921），已於模擬環境記錄狀態。
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : (
+            <ScenarioVisualCard scenarioId={selectedBtn} />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const STARTER_OPENING_PROMPT =
   '請先閱讀資料夾裡的 README.md 與 references/getting-started.md，幫我檢查電腦環境並自動建好玉山證券 API 模擬測試專案。';
 
 /**
- * 第 4 屏：AI + 玉山 API 實戰場景演示（左側打字機 ＋ 右側純視覺成果卡片）
+ * 第 4 屏：AI + 玉山 API 實戰場景演示（支援「無固定介面」與「固定介面」雙模式）
  */
 export function SkillDemoPlayer() {
+  const [uiMode, setUiMode] = useState<'intent' | 'fixed'>('intent');
   const [activeId, setActiveId] = useState<ScenarioId>(DEMO_SCENARIOS[0].id);
   const [phase, setPhase] = useState<'typing' | 'loading' | 'ready'>('ready');
   const [typedText, setTypedText] = useState(DEMO_SCENARIOS[0].prompt);
@@ -405,8 +522,42 @@ export function SkillDemoPlayer() {
 
   return (
     <div className="space-y-5">
-      {/* 場景切換頁籤與懶人包下載列 */}
+      {/* 雙程式型態情境切換（無固定介面放在前面、固定介面放在後面） */}
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex p-1 rounded-xl bg-slate-200/75 gap-1">
+          <button
+            type="button"
+            onClick={() => setUiMode('intent')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border-0 cursor-pointer transition-all"
+            style={{
+              backgroundColor: uiMode === 'intent' ? '#009E73' : 'transparent',
+              color: uiMode === 'intent' ? '#FFFFFF' : '#475569',
+            }}
+          >
+            <Sparkles className="w-4 h-4" />
+            1. 無固定介面（AI 解析意圖操作）
+          </button>
+          <button
+            type="button"
+            onClick={() => setUiMode('fixed')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border-0 cursor-pointer transition-all"
+            style={{
+              backgroundColor: uiMode === 'fixed' ? '#F37021' : 'transparent',
+              color: uiMode === 'fixed' ? '#FFFFFF' : '#475569',
+            }}
+          >
+            <LayoutGrid className="w-4 h-4" />
+            2. 固定介面（按鍵依循固定功能作業）
+          </button>
+        </div>
+      </div>
+
+      {uiMode === 'fixed' ? (
+        <FixedUiPanel />
+      ) : (
+        <>
+          {/* 場景切換頁籤與懶人包下載列 */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {DEMO_SCENARIOS.map((item) => {
             const isActive = item.id === activeScenario.id;
@@ -595,6 +746,8 @@ export function SkillDemoPlayer() {
           </div>
         </div>
       </div>
+        </>
+      )}
 
       {/* 彈性教學短片彈窗 */}
       <VideoModal

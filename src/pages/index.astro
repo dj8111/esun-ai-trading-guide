@@ -255,8 +255,31 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
               AI + 玉山 API 實戰場景演示
             </h2>
             <p class="text-sm sm:text-base text-[#64748B] m-0">
-              不放繁雜程式碼！把 4 份懶人包放進電腦資料夾，直接看 AI 如何透過一句白話產出視覺化結果
+              不放繁雜程式碼！用下方切換器體驗 AI 開發出來的兩種程式型態
             </p>
+          </div>
+
+          <!-- AI 開發出來的兩種程式型態對比 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="esun-card p-5 space-y-1.5" style="border-left: 4px solid #009E73;">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E6F5F0] text-[#006B54]">
+                型態 1｜無固定介面（意圖解析型）
+              </span>
+              <h3 class="text-base font-bold text-[#22252A] m-0">透過 AI 解析你的意圖，動態判斷功能</h3>
+              <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+                沒有固定按鈕，直接用白話說出需求，由 AI 自動判斷要呼叫查庫存、畫圖表或算購買力。
+              </p>
+            </div>
+
+            <div class="esun-card p-5 space-y-1.5" style="border-left: 4px solid #F37021;">
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF4ED] text-[#C2410C]">
+                型態 2｜固定介面（按鈕操作型）
+              </span>
+              <h3 class="text-base font-bold text-[#22252A] m-0">設計固定介面與按鍵，依循固定功能作業</h3>
+              <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+                請 AI 預先建好專屬桌面／網頁操作面板（例如下單功能），每次點擊按鈕就執行固定流程，穩定且零歧義。
+              </p>
+            </div>
           </div>
 
           <SkillDemoPlayer client:load />

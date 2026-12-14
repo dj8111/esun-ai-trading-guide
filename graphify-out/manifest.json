@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/SkillDemoPlayer.tsx": {
-    "mtime": 1797246368.661614,
-    "seen": 1797246414.4047196,
-    "ast_hash": "2ba16d3ca560578e4dff151dca201197",
+    "mtime": 1797247080.6281896,
+    "seen": 1797247110.8737202,
+    "ast_hash": "6c22e492a014f804b8ee3b8bb9b39908",
     "semantic_hash": ""
   },
   "src/components/VideoModal.tsx": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "src/data/demoScenarios.ts": {
-    "mtime": 1797246341.8980603,
-    "seen": 1797246414.4047196,
-    "ast_hash": "1046d88219801bcd44c91af4b0cd80b0",
+    "mtime": 1797247080.3147497,
+    "seen": 1797247110.8737202,
+    "ast_hash": "1313e6632f0bec3b41b0e0404236c06f",
     "semantic_hash": ""
   },
   "src/data/quizConfig.ts": {
