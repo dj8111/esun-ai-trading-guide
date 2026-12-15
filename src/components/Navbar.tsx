@@ -68,7 +68,7 @@ export function Navbar() {
           >
             <TrendingUp className="w-5 h-5" />
           </span>
-          <span>玉山證券 AI + API 新手村</span>
+          <span>玉山證券 AI + API 新手村 (個人專案)</span>
         </a>
 
         {/* 桌機版錨點導覽 */}

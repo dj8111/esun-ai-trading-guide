@@ -8,6 +8,7 @@ import { Navbar } from '../components/Navbar';
 import { ScrollQuiz } from '../components/ScrollQuiz';
 import { SkillDemoPlayer } from '../components/SkillDemoPlayer';
 import { ApplyTimeline } from '../components/ApplyTimeline';
+import { FaqChatWidget } from '../components/FaqChatWidget';
 ---
 
 <!doctype html>
@@ -15,7 +16,7 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>玉山證券 AI + API 互動式量化新手村</title>
+    <title>玉山證券 AI + API 互動式量化新手村 (個人專案)</title>
     <meta
       name="description"
       content="不用自己敲程式碼！用 AI 對話駕馭玉山證券 API，打造專屬看盤與交易助手。"
@@ -45,7 +46,7 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
             class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold"
             style="background-color: #E6F5F0; color: #006B54;"
           >
-            玉山證券 AI + API 互動式量化新手村
+            玉山證券 AI + API 互動式量化新手村 (個人專案)
           </span>
 
           <h1 class="text-3xl sm:text-5xl font-bold text-[#22252A] leading-tight tracking-tight m-0">
@@ -54,8 +55,8 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
             用 <span style="color: #009E73;">AI 對話</span> 駕馭玉山證券 API
           </h1>
 
-          <p class="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto leading-relaxed m-0">
-            打造專屬看盤與交易助手。放入官方認證與 AI 懶人包，從 30 秒分流測驗或實戰演示立即開始。
+          <p class="text-base sm:text-lg text-[#64748B] max-w-xl mx-auto leading-relaxed m-0">
+            放入認證與 AI 懶人包，30 秒測出起點或直接看實戰演示。
           </p>
 
           <!-- 雙行動入口按鈕 -->
@@ -82,12 +83,12 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
            ========================================================= -->
       <section id="capabilities-section" class="py-12 sm:py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-          <div class="text-center space-y-2">
+          <div class="text-center space-y-1.5">
             <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
-              開始前先看懂：玉山 API 能力與環境邊界
+              玉山 API 能力與環境邊界
             </h2>
-            <p class="text-sm sm:text-base text-[#64748B] m-0">
-              用 4 張圖解卡快速建立正確預期，不走冤枉路
+            <p class="text-sm text-[#64748B] m-0">
+              4 張圖解卡快速掌握核心功能與硬體限制
             </p>
           </div>
 
@@ -104,7 +105,7 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
               </div>
               <h3 class="text-base font-bold text-[#22252A] m-0">四大核心功能</h3>
               <p class="text-sm text-[#64748B] m-0 leading-relaxed">
-                <strong>證券交易</strong>（委託/刪改）、<strong>帳務查詢</strong>（庫存/交割）、<strong>證券行情</strong>（即時/歷史）、<strong>期貨行情</strong>（即時報價）。
+                證券交易（委託/刪改）、帳務查詢（庫存/交割）、證券與期貨即時行情。
               </p>
             </div>
 
@@ -120,7 +121,7 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
               </div>
               <h3 class="text-base font-bold text-[#22252A] m-0">作業系統限制</h3>
               <p class="text-sm text-[#64748B] m-0 leading-relaxed">
-                API 套件僅支援在 <strong>個人電腦（Windows / Linux / macOS）</strong> 或雲端電腦環境運行。
+                僅支援 <strong>Windows / Linux / macOS</strong> 電腦或雲端主機環境運行。
               </p>
             </div>
 
@@ -136,7 +137,7 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
               </div>
               <h3 class="text-base font-bold text-[#22252A] m-0">不支援手機直連</h3>
               <p class="text-sm text-[#64748B] m-0 leading-relaxed">
-                受限於金融級 <strong>數位憑證（CA）驗證機制</strong>，無法直接在手機上安裝運行 API 套件。
+                受限於金融級 <strong>數位憑證（CA）</strong>，無法直接於手機安裝運行。
               </p>
             </div>
 
@@ -150,9 +151,9 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
                 </svg>
               </div>
-              <h3 class="text-base font-bold text-[#006B54] m-0">手機遠端操作解法</h3>
+              <h3 class="text-base font-bold text-[#006B54] m-0">手機遠端解法</h3>
               <p class="text-sm text-[#22252A] m-0 leading-relaxed">
-                讓程式常駐於家用電腦或雲端主機（VPS / Colab），手機透過 <strong>遠端桌面</strong> 或串接 <strong>Telegram 機器人</strong> 即可隨時收通知與控制。
+                電腦或雲端常駐運行，手機透過 <strong>遠端桌面</strong> 或 <strong>Telegram</strong> 收通知與控制。
               </p>
             </div>
           </div>
@@ -277,7 +278,7 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
               </span>
               <h3 class="text-base font-bold text-[#22252A] m-0">設計固定介面與按鍵，依循固定功能作業</h3>
               <p class="text-sm text-[#64748B] m-0 leading-relaxed">
-                請 AI 預先建好專屬桌面／網頁操作面板（例如下單功能），每次點擊按鈕就執行固定流程，穩定且零歧義。
+                透過 AI 開發核心功能時，順便請 AI 設計操作介面、按鈕，並明確指定每個按鈕對應的功能（例如下單作業），即可達成穩定且零歧義的固定介面系統。
               </p>
             </div>
           </div>
@@ -332,14 +333,14 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
                 <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
                   <h3 class="text-base font-bold text-[#006B54] m-0">1. 規格先行（Spec-Driven）</h3>
                   <p class="text-sm text-[#22252A] m-0 leading-relaxed">
-                    在還沒確定開發細節前，先透過與 AI 逐步對話把想法具象化成規格書，逐步修正後再請 AI 實作。
+                    先與 AI 對話整理出明確規格與條件，確認後再實作。
                   </p>
                 </div>
 
                 <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
                   <h3 class="text-base font-bold text-[#006B54] m-0">2. 模型差異與模擬驗證</h3>
                   <p class="text-sm text-[#22252A] m-0 leading-relaxed">
-                    不同 AI 模型（免費版與付費版）產出的結果可能不同，AI 雖能加速開發，但<strong>每項功能都必須在模擬環境中逐一確認交易狀態</strong>，嚴防實盤風險。
+                    不同 AI 產出可能有差異，<strong>每項功能皆須在模擬環境逐一確認委託、成交與庫存</strong>。
                   </p>
                 </div>
               </div>
@@ -362,11 +363,11 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
               </h3>
 
               <p class="text-sm sm:text-base text-[#22252A] m-0 leading-relaxed">
-                明確提醒：<strong>不建議使用 Muse、Grok Bot 或任何第三方雲端對話機器人，直接將設定檔（<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">config.ini</code> / <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.env</code>）、帳號密碼或 <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.p12</code> 數位憑證上傳託管在上面</strong>，避免憑證外洩與未授權交易風險。
+                <strong>不建議將 <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">config.ini</code>、<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.env</code>、帳密或 <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.p12</code> 憑證上傳託管給 Muse、Grok Bot 等第三方雲端機器人</strong>，避免憑證外洩與未授權交易風險。
               </p>
 
-              <div class="bg-white rounded-xl p-4 border border-orange-200 text-sm text-[#9A3412] font-medium">
-                敏感憑證與密碼務必僅存放於個人受控電腦或私人主機中，由官方 SDK 於本機加密讀取。
+              <div class="bg-white rounded-xl p-3.5 border border-orange-200 text-sm text-[#9A3412] font-medium">
+                敏感憑證務必僅存放於個人受控電腦或私人主機本機。
               </div>
             </div>
           </div>
@@ -379,21 +380,45 @@ import { ApplyTimeline } from '../components/ApplyTimeline';
          ========================================================= -->
     <footer class="bg-slate-900 text-slate-300 mt-10 border-t border-slate-800">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs sm:text-sm">
+        <div class="px-4 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-amber-300 font-semibold">
+          專案性質聲明：此為個人開發與教學分享專案，非玉山證券官方建置或委託營運。
+        </div>
         <p class="m-0 text-slate-100 font-medium leading-relaxed">
           本網站所有教學內容、AI 提示詞與模擬展示僅供程式開發教學與技術交流使用，不構成任何證券投資建議或代客操作；不同 AI 模型產出結果可能存在差異，使用者須於模擬環境充分驗證交易狀態並自行承擔實盤風險。所有真實開戶、API 權限申請與交易委託均於玉山證券官方系統執行。
         </p>
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800 text-slate-400">
-          <span>玉山證券 AI + API 互動式量化新手村</span>
-          <a
-            href="https://www.esunsec.com.tw/trading-platforms/api-trading/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[#5EEAD4] no-underline hover:underline"
-          >
-            前往玉山證券官方 API 頁面 →
-          </a>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800 text-slate-400">
+          <div class="space-y-1">
+            <div class="text-slate-200 font-semibold">玉山證券 AI + API 新手村 (個人專案)</div>
+            <div class="text-xs text-slate-400">服務時間：上班日 09:00~17:00</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#discord-pending"
+              aria-disabled="true"
+              title="Discord 社群連結後續補充"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold no-underline hover:border-indigo-400"
+            >
+              <svg class="w-4 h-4 text-[#5865F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+              </svg>
+              <span>Discord（連結後續補充）</span>
+            </a>
+
+            <a
+              href="https://www.esunsec.com.tw/trading-platforms/api-trading/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#5EEAD4] no-underline hover:underline"
+            >
+              前往玉山證券官方 API 頁面 →
+            </a>
+          </div>
         </div>
       </div>
     </footer>
+
+    <!-- 右下角免 API Key 問答機器人 -->
+    <FaqChatWidget client:load />
   </body>
 </html>

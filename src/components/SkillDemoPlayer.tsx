@@ -343,6 +343,10 @@ function FixedUiPanel() {
             <span>固定介面操作面板（點擊按鍵執行）</span>
           </div>
 
+          <p className="m-0 text-xs text-[#64748B] leading-relaxed bg-white p-2.5 rounded-lg border border-slate-200">
+            透過 AI 開發功能時，順便請 AI 設計操作介面與按鈕，並指定每顆按鈕對應的固定功能，即可達成穩定的固定介面作業。
+          </p>
+
           <div className="grid gap-2">
             {FIXED_BUTTONS.map((btn) => {
               const active = selectedBtn === btn.id;
