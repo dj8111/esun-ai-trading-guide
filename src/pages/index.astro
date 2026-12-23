@@ -338,9 +338,16 @@ import { FaqChatWidget } from '../components/FaqChatWidget';
                 </div>
 
                 <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
-                  <h3 class="text-base font-bold text-[#006B54] m-0">2. 模型差異與模擬驗證</h3>
+                  <h3 class="text-base font-bold text-[#006B54] m-0">2. 確認資料來源，避免 AI 幻覺</h3>
                   <p class="text-sm text-[#22252A] m-0 leading-relaxed">
-                    不同 AI 產出可能有差異，<strong>每項功能皆須在模擬環境逐一確認委託、成交與庫存</strong>。
+                    AI 加速開發與分析，但可能編造錯誤參數；務必以官方 <code class="font-mono text-xs bg-slate-100 px-1 rounded">SKILL.md</code> / <code class="font-mono text-xs bg-slate-100 px-1 rounded">llms.txt</code> 為準，並在<strong>模擬環境逐一確認委託、成交與庫存</strong>。
+                  </p>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
+                  <h3 class="text-base font-bold text-[#006B54] m-0">3. 開發成固定程式，帳務不經過 AI</h3>
+                  <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                    帳密、金鑰與 <code class="font-mono text-xs bg-slate-100 px-1 rounded">.p12</code> 憑證僅存本機，不會被 AI 取用；但若每次都叫 AI 查帳或下單，內容仍會被 AI 知道。<strong>透過 AI 開發成固定程式後於本機獨立運行，就不必擔心交易資料外流。</strong>
                   </p>
                 </div>
               </div>

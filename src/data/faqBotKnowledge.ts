@@ -157,6 +157,20 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     ],
   },
   {
+    id: 'ai-fixed-program-privacy',
+    category: '資安與排錯',
+    question: '為什麼要透過 AI 開發成固定程式？帳務或下單會被 AI 知道嗎？',
+    keywords: [
+      '固定程式', '帳務', '下單', '知道', '隱私', '幻覺', '資料來源',
+      '為什麼', '好處', '取用', '金鑰', '帳密',
+    ],
+    answer:
+      '開發時帳密、金鑰與 .p12 憑證僅存本機，不會被 AI 取用；但若每次都直接透過 AI 查帳或下單，交易內容就會被 AI 知道。透過 AI 開發成「固定程式」後於本機獨立執行，既能享受 AI 開發效率，又不必擔心帳務外流；同時記得搭配官方 SKILL.md / llms.txt 確認資料來源，避免 AI 幻覺。',
+    actions: [
+      { type: 'scroll', label: '查看第 6 屏協作與資安說明', value: '#safety-section' },
+    ],
+  },
+  {
     id: 'security-redline',
     category: '資安與排錯',
     question: '為什麼不能把設定檔或憑證交給 Muse、Grok Bot 等第三方機器人？',
