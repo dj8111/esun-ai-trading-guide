@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1798033284.4866421,
-    "seen": 1798033319.9596453,
-    "ast_hash": "b5d0ba221e240fb4171e839407d03604",
+    "mtime": 1798033542.7155147,
+    "seen": 1798033554.6014504,
+    "ast_hash": "a9ae20669930916de7ce2392198ab855",
     "semantic_hash": ""
   },
   "tsconfig.json": {

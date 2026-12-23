@@ -165,7 +165,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
       '為什麼', '好處', '取用', '金鑰', '帳密',
     ],
     answer:
-      '開發時帳密、金鑰與 .p12 憑證僅存本機，不會被 AI 取用；但若每次都直接透過 AI 查帳或下單，交易內容就會被 AI 知道。透過 AI 開發成「固定程式」後於本機獨立執行，既能享受 AI 開發效率，又不必擔心帳務外流；同時記得搭配官方 SKILL.md / llms.txt 確認資料來源，避免 AI 幻覺。',
+      '開發時帳密、金鑰與 .p12 憑證僅存本機，不會被 AI 取用；但若直接透過 AI 進行下單或帳務分析，交易資料會上傳至 AI 雲端主機。若不想資料上傳，可改由 AI 開發成「固定程式」於本機獨立運行，交易隱私完全不經過 AI；同時記得搭配官方 SKILL.md / llms.txt 確認資料來源，避免 AI 幻覺。',
     actions: [
       { type: 'scroll', label: '查看第 6 屏協作與資安說明', value: '#safety-section' },
     ],
