@@ -1,17 +1,17 @@
-# Graph Report - esun-ai-api-onepage  (2026-12-14)
+# Graph Report - esun-ai-api-onepage  (2026-12-23)
 
 ## Corpus Check
-- 20 files · ~9,933 words
+- 22 files · ~11,996 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: .css 2, (none) 1, .zip 1)
 
 ## Summary
-- 68 nodes · 91 edges · 6 communities
+- 78 nodes · 101 edges · 7 communities
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dd9ff14b`
+- Built from commit: `28cbb53b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,6 +22,7 @@
 - index.astro
 - steps
 - quizConfig.ts
+- faqBotKnowledge.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `steps` - 6 edges
@@ -42,7 +43,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (6 total, 0 thin omitted)
+## Communities (7 total, 0 thin omitted)
 
 ### Community 0 - "deploy"
 Cohesion: 0.22
@@ -57,23 +58,27 @@ Cohesion: 0.27
 Nodes (7): ScenarioVisualCard(), SkillDemoPlayer(), DEMO_SCENARIOS, DemoScenario, ScenarioId, STARTER_PACK_FILES, withBase()
 
 ### Community 3 - "index.astro"
-Cohesion: 0.29
-Nodes (3): APPLY_STEPS, ApplyTimeline(), TimelineStep
+Cohesion: 0.17
+Nodes (4): APPLY_STEPS, ApplyTimeline(), TimelineStep, Navbar()
 
 ### Community 4 - "steps"
 Cohesion: 0.18
 Nodes (12): steps, steps, GITHUB_ACTIONS, env, id, name, run, uses (+4 more)
 
 ### Community 5 - "quizConfig.ts"
-Cohesion: 0.19
-Nodes (10): Navbar(), PERSONA_CHANGE_EVENT, PERSONA_LIST, PERSONA_PROFILES, PersonaId, PersonaProfile, QUIZ_QUESTIONS, QUIZ_STORAGE_KEY (+2 more)
+Cohesion: 0.25
+Nodes (9): PERSONA_CHANGE_EVENT, PERSONA_LIST, PERSONA_PROFILES, PersonaId, PersonaProfile, QUIZ_QUESTIONS, QUIZ_STORAGE_KEY, QuizOption (+1 more)
+
+### Community 6 - "faqBotKnowledge.ts"
+Cohesion: 0.29
+Nodes (7): FAQ_KNOWLEDGE_BASE, FaqAction, FaqKnowledgeEntry, normalizeText(), QUICK_FAQ_QUESTIONS, searchFaqKnowledge(), SearchFaqResult
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `deploy` to `deploy.yml`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Why does `steps` connect `steps` to `deploy`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **Why does `deploy` connect `deploy` to `steps`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._

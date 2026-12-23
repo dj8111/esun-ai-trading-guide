@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "src/components/ApplyTimeline.tsx": {
-    "mtime": 1797254116.5801704,
-    "seen": 1797254128.026155,
-    "ast_hash": "4161d632290979cee45c2ec5adf376d0",
+    "mtime": 1797342092.2546275,
+    "seen": 1798033319.9596453,
+    "ast_hash": "2d23b2ba56cf0c51ff45d90233aeb90b",
     "semantic_hash": ""
   },
   "src/components/Navbar.tsx": {
-    "mtime": 1797155965.8249247,
-    "seen": 1797156026.0861893,
-    "ast_hash": "cd27b4a3eacdd9ab24b9aa31b4e9af31",
+    "mtime": 1797342092.2556827,
+    "seen": 1798033319.9596453,
+    "ast_hash": "771305fb2b2f5d256fbb429f05a7eb7d",
     "semantic_hash": ""
   },
   "src/components/ScrollQuiz.tsx": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/SkillDemoPlayer.tsx": {
-    "mtime": 1797253924.7170014,
-    "seen": 1797254128.026155,
-    "ast_hash": "3026be7204dd7252a0d536e4aa3de1f9",
+    "mtime": 1797342092.257033,
+    "seen": 1798033319.9596453,
+    "ast_hash": "b93d396dea2b146f71112906f238a7b7",
     "semantic_hash": ""
   },
   "src/components/VideoModal.tsx": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "src/pages/index.astro": {
-    "mtime": 1797253894.4946833,
-    "seen": 1797254128.026155,
-    "ast_hash": "82a17b229e2e0eb9898c6f8ef10bf36e",
+    "mtime": 1798033284.4866421,
+    "seen": 1798033319.9596453,
+    "ast_hash": "b5d0ba221e240fb4171e839407d03604",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1797153378.2224612,
-    "seen": 1797155012.4521985,
-    "ast_hash": "bef45439bab3d760b0d0dbe535897741",
+    "mtime": 1797342092.2493677,
+    "seen": 1798033319.9596453,
+    "ast_hash": "42d5031fca11c2f9b3435131f5b97da3",
     "semantic_hash": ""
   },
   "README.md": {
@@ -129,6 +129,18 @@
     "mtime": 1797008726.0,
     "seen": 1797155012.4521985,
     "ast_hash": "8c13f40658976ea1dfb8ba37a8be0e8d",
+    "semantic_hash": ""
+  },
+  "src/components/FaqChatWidget.tsx": {
+    "mtime": 1797342092.2556827,
+    "seen": 1798033319.9596453,
+    "ast_hash": "66e6e427d4a76e865404c27153ad68fc",
+    "semantic_hash": ""
+  },
+  "src/data/faqBotKnowledge.ts": {
+    "mtime": 1798033284.7180433,
+    "seen": 1798033319.9596453,
+    "ast_hash": "d179bdd1d90abfa8c15e5d4147aa118f",
     "semantic_hash": ""
   }
 }
