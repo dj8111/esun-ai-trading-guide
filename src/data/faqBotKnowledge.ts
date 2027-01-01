@@ -20,7 +20,7 @@ export interface FaqKnowledgeEntry {
 
 /** 對話視窗頂部顯示的熱門快捷問題 */
 export const QUICK_FAQ_QUESTIONS: string[] = [
-  'API 跟本機 MCP 差在哪？',
+  '三種開發路徑差在哪？能做按鈕介面嗎？',
   '只用手機可以跑嗎？',
   '申請 API 要幾天？需要準備什麼？',
   'Telegram 機器人怎麼綁定？',
@@ -33,15 +33,15 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
   {
     id: 'mcp-vs-api',
     category: 'AI開發',
-    question: 'API 跟本機 MCP 差在哪？新手該先用哪一個？',
+    question: '三種開發路徑差在哪？AI 寫的程式能做 GUI 按鈕介面嗎？',
     keywords: [
       'mcp', 'api', '差別', '比較', '哪一個', '選路', '廚房', '助手', 'token',
-      '額度', '成本', '提案', 'propose_order_dry_run',
+      '額度', '成本', '提案', 'propose_order_dry_run', 'gui', '介面', '按鈕', '三種',
     ],
     answer:
-      '把 API 當作「標準廚房與食譜」，程式架好就能每天自動獨立跑、速度最快且零額外 AI 成本；把本機 MCP 當作「站在旁邊的聰明助手」，可用白話查報價、查帳與產生模擬提案，但每次呼叫會消耗 AI 額度。新手建議先用本機 MCP 健檢與體驗流程，有固定策略後再改走「AI 輔助寫 API」。',
+      '共有三條路：1.「透過 API 自行開發程式」（適合有程式基礎）；2.「AI 輔助 API 開發」（用白話請 AI 產出獨立程式）；3.「AI 串接 MCP 開發」（注意：本站提及的 Local MCP 僅為範例演示，非官方提供）。重點是後面兩項一樣可以請 AI 做出有按鈕的操作介面（GUI）進行固定介面下單，使用前請務必在模擬環境自行驗證。',
     actions: [
-      { type: 'scroll', label: '前往 MCP 實驗室看完整對照表', value: '#mcp-lab' },
+      { type: 'scroll', label: '查看 3 種開發路徑流程圖解', value: '#mcp-lab' },
     ],
   },
   {
