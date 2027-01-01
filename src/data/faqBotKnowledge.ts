@@ -45,6 +45,25 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     ],
   },
   {
+    id: 'mcp-install-repo',
+    category: 'AI開發',
+    question: 'esun-local-mcp-demo 範例專案在哪裡下載？怎麼安裝？',
+    keywords: [
+      'esun-local-mcp-demo', '下載', '安裝', 'github', 'uv', 'pip',
+      'mcp_config', 'claude', 'pytest', 'repo', '專案', '怎麼裝',
+    ],
+    answer:
+      '本機 MCP 範例專案已獨立放在 GitHub（dj8111/esun-local-mcp-demo，非玉山官方提供）。請確認電腦有 Python 3.10–3.13，下載後執行 uv sync --extra dev（或使用 pip 安裝）並跑 pytest -v 檢查，再把路徑填入 mcp_config.json 或 Claude Code 即可。完整白話步驟與名詞解釋請看頁面中的安裝教學區！',
+    actions: [
+      { type: 'scroll', label: '前往初學者安裝教學與名詞解釋', value: '#mcp-install' },
+      {
+        type: 'external',
+        label: '前往 GitHub：esun-local-mcp-demo',
+        value: 'https://github.com/dj8111/esun-local-mcp-demo',
+      },
+    ],
+  },
+  {
     id: 'mcp-update-and-custom',
     category: '資安與排錯',
     question: 'MCP 的更新通知（ESUN_CHECK_UPDATE）與 custom/ 資料夾怎麼用？',

@@ -21,6 +21,7 @@ import {
   UserCheck,
   XCircle,
 } from 'lucide-react';
+import { McpInstallGuide } from './McpInstallGuide';
 
 type PathTabId = 'self-api' | 'ai-api' | 'ai-mcp';
 type FaqCategory = '全部' | '透過 API 自行開發程式' | 'AI 輔助 API 開發' | 'AI 串接 MCP 開發' | '環境與資安';
@@ -796,6 +797,9 @@ export function McpLabSection() {
           )}
         </div>
       </div>
+
+      {/* 7.5. esun-local-mcp-demo 連結、初學者安裝教學與專有名詞小辭典 */}
+      <McpInstallGuide />
 
       {/* 8. 安全防呆檢核清單 */}
       <div className="space-y-4">
