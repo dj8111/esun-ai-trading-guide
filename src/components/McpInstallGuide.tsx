@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import {
   BookOpen,
+  Bot,
   Check,
+  ChevronDown,
   Copy,
   Download,
   ExternalLink,
@@ -16,14 +18,58 @@ const PROMPTS_URL = `${REPO_URL}/blob/main/AI_PROMPTS.md`;
 const ESUN_PREREQ_URL =
   'https://www.esunsec.com.tw/trading-platforms/api-trading/docs/prerequisites/';
 
+const AI_INSTALL_PROMPT = `請幫我從 GitHub 下載並安裝玉山 API 本機 MCP 範例專案：
+${REPO_URL}
+
+（提醒：這是個人／社群教學範例，非玉山證券官方提供。）
+請依序幫我完成：
+1. 先下載（git clone）專案到我指定的資料夾，並幫我檢查電腦是否有 Python 3.10～3.13。
+2. 優先使用 uv（若沒有則改用 pip 建立 .venv 虛擬環境）安裝套件並執行 pytest -v 安全測試。
+3. 幫我設定這個 AI 工具的 MCP 連線（mcp_config.json 或 claude mcp add）。
+4. 提醒我玉山官方 SDK（.whl）必須自行去玉山證券官網下載，不要從不明來源安裝。
+5. 全程保持「模擬模式＋乾跑模式＋禁止真實下單」，且預設不要自動連網檢查更新。
+6. 絕不要求我把帳號、密碼或 .p12 憑證貼進對話框；請引導我親自在本機編輯器填寫 .env。`;
+
+const AI_SAFE_START_PROMPT = `我正在使用「esun-local-mcp-demo」（個人／社群教學範例，非玉山證券官方提供）。
+請先遵守以下安全規則再開始協助我：
+1. 先呼叫 get_startup_notice，用白話說明非官方免責聲明與資安提醒。
+2. 主動詢問我是否要開啟「更新公告通知」（預設關閉，不會自動連網檢查更新）。
+3. 絕不要求我把帳密或 .p12 憑證貼進對話框；只用 check_env_status 看是否已填寫（true / false）。
+4. 全程保持模擬模式（SIMULATION）、乾跑模式（DRY_RUN=true）且關閉真實下單。
+5. 個人客製筆記請引導我放在 custom/ 資料夾，不要改動核心程式。
+請現在先帶我做第 1 步和第 2 步環境檢查。`;
+
+const GITHUB_BASICS = [
+  {
+    step: '01',
+    title: '看懂專案說明書（README.md）',
+    desc: '打開 GitHub 專案網頁往下滑，就會看到作者寫的介紹與安裝說明，不用註冊帳號也能直接閱讀。',
+  },
+  {
+    step: '02',
+    title: '一鍵下載整個資料夾（Download ZIP）',
+    desc: '不想打指令？點頁面右上角綠色的「Code」按鈕，再選「Download ZIP」，解壓縮到自己電腦就能用。',
+  },
+  {
+    step: '03',
+    title: '交給 AI 或指令下載（git clone）',
+    desc: '只要把專案網址貼給 AI Agent（用上面的「一鍵複製安裝提示詞」），AI 就能自動幫你把檔案抓到電腦裡。',
+  },
+  {
+    step: '04',
+    title: '看問題回報與更新版本（Issues / Releases）',
+    desc: '之後若想看有沒有新版，可以點右側「Releases」；如果遇到疑難雜症，也能在「Issues」看看別人遇過的解法。',
+  },
+];
+
 const GLOSSARY_ITEMS = [
   {
     term: 'GitHub / Clone',
-    plain: '程式碼的雲端資料夾。「Clone」就是把整個範例專案下載到自己電腦；不想用指令也可以直接在 GitHub 網頁點綠色的 Code → Download ZIP 解壓縮。',
+    plain: '程式碼的雲端資料夾。「Clone」就是把整個範例專案下載到自己電腦；不想用指令也可以直接點綠色 Code → Download ZIP 解壓縮。',
   },
   {
     term: '終端機（Terminal）',
-    plain: '用文字下指令給電腦的地方（Windows 叫「命令提示字元」或「PowerShell」；Mac 叫「終端機」）。把教學裡的指令複製貼上按 Enter 就能執行。',
+    plain: '用文字下指令給電腦的地方（Windows 叫「命令提示字元」或「PowerShell」；Mac 叫「終端機」）。把教學指令複製貼上按 Enter 就能執行。',
   },
   {
     term: 'Python',
@@ -54,25 +100,27 @@ const GLOSSARY_ITEMS = [
     plain: 'MCP 是讓 AI 工具可以安全呼叫你電腦工具的標準介面；mcp_config.json 就是告訴 AI「那個小幫手程式放在你電腦哪個資料夾」的設定檔。',
   },
   {
-    term: 'SIMULATION / DRY_RUN',
-    plain: '模擬模式（SIMULATION）與乾跑模式（DRY_RUN=true）。這兩個開關預設都幫你開好，只會演練與檢查參數，不會真的送出買賣單。',
+    term: '模擬與乾跑（SIMULATION / DRY_RUN）',
+    plain: '這兩個安全開關預設都幫你開好，只會演練與檢查下單參數有沒有寫錯，不會真的送出買賣單。',
   },
   {
-    term: 'pytest',
-    plain: '自動檢查工具。跑完看到全部綠燈（passed），就代表你的本機安裝與安全設定沒有漏掉。',
+    term: '不會自動連網檢查更新',
+    plain: '專案設定預設是離線安靜模式（不會自己上網回報或傳送資料；技術名稱為 ESUN_CHECK_UPDATE=false）。需要檢查新版公告時再手動開啟即可。',
   },
   {
-    term: 'Token（AI 額度）',
-    plain: 'AI 工具計算對話用量的單位。每次透過 AI 聊天呼叫工具都會消耗一些額度，但做成獨立程式後就不會消耗。',
+    term: 'pytest / Token',
+    plain: 'pytest 是自動檢查工具，跑完看到綠燈（passed）代表安裝正確；Token 是 AI 對話用量額度，做成獨立程式後就不會消耗。',
   },
 ];
 
 function CopyCodeBlock({
   code,
   label,
+  buttonText = '複製',
 }: {
   code: string;
   label?: string;
+  buttonText?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -105,12 +153,12 @@ function CopyCodeBlock({
           ) : (
             <>
               <Copy className="w-3 h-3" />
-              複製
+              {buttonText}
             </>
           )}
         </button>
       </div>
-      <pre className="m-0 p-3.5 text-xs text-emerald-200 font-mono overflow-x-auto leading-relaxed">
+      <pre className="m-0 p-3.5 text-xs text-emerald-200 font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -118,9 +166,11 @@ function CopyCodeBlock({
 }
 
 /**
- * esun-local-mcp-demo 連結、初學者安裝教學與專有名詞小辭典
+ * esun-local-mcp-demo 連結、預設收合之「進階選配（V2.0）」區塊、
+ * AI Agent 一鍵安裝提示詞、初學者安裝教學、GitHub 入門與專有名詞小辭典
  */
 export function McpInstallGuide() {
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [installMethod, setInstallMethod] = useState<'uv' | 'pip'>('uv');
   const [aiClient, setAiClient] = useState<'claude' | 'cursor'>('cursor');
 
@@ -213,15 +263,124 @@ pytest -v`;
         </div>
       </div>
 
-      {/* 初學者 4 步安裝教學 */}
+      {/* 預設收合：進階選配（玉山 API 本機 MCP 安全引導範例 V2.0） */}
+      <div className="rounded-2xl border border-amber-300 bg-amber-50/90 overflow-hidden shadow-sm">
+        <button
+          type="button"
+          onClick={() => setAdvancedOpen((prev) => !prev)}
+          aria-expanded={advancedOpen}
+          className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left bg-transparent border-0 cursor-pointer hover:bg-amber-100/60 transition-colors"
+        >
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200/90 text-amber-900">
+                進階選配（預設收合）
+              </span>
+              <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#006B54]">
+                非官方範例參考
+              </span>
+            </div>
+            <div className="text-base sm:text-lg font-bold text-[#22252A]">
+              進階選配：玉山 API 本機 MCP 安全引導範例（V2.0）
+            </div>
+            <div className="text-xs text-amber-900/80">
+              {advancedOpen
+                ? '點擊收合安全特色說明與啟動提示詞'
+                : '點選展開查看 3 大安全保護機制、AI 一鍵安裝文字與新手安全啟動提示詞'}
+            </div>
+          </div>
+
+          <ChevronDown
+            className={`w-5 h-5 text-amber-800 shrink-0 transition-transform duration-200 ${
+              advancedOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {advancedOpen && (
+          <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-amber-200/80 space-y-5">
+            <p className="text-xs sm:text-sm text-amber-900/90 m-0 leading-relaxed">
+              <strong>重要聲明：</strong>此 MCP 範例專案為個人／社群教學參考，<strong>非玉山證券官方提供、建置或委託營運</strong>。使用前請先閱讀專案內的 <code className="font-mono bg-white/80 px-1 rounded">README.md</code> 與資安說明；<strong>切勿將帳號、密碼或 <code className="font-mono">.p12</code> 憑證貼入 AI 對話框</strong>。
+            </p>
+
+            {/* 3 大安全機制（改為初學者白話說明） */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div className="rounded-xl bg-white/95 border border-amber-200 p-3.5 space-y-1">
+                <div className="font-bold text-[#22252A]">1. 密碼不會進到 AI 對話框</div>
+                <p className="text-xs text-[#475569] m-0 leading-relaxed">
+                  檢查環境時只會告訴 AI「這個欄位有沒有填（是／否）」，不會把你的帳號、密碼或憑證內容傳給 AI。
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/95 border border-amber-200 p-3.5 space-y-1">
+                <div className="font-bold text-[#22252A]">2. 先檢查再演練（Dry-Run）</div>
+                <p className="text-xs text-[#475569] m-0 leading-relaxed">
+                  練習下單時會自動幫你檢查價格與張／股單位有沒有填錯，並鎖定為「只產生提案，不會真的送出買賣單」。
+                </p>
+              </div>
+              <div className="rounded-xl bg-white/95 border border-amber-200 p-3.5 space-y-1">
+                <div className="font-bold text-[#22252A]">3. 預設離線不自動連網</div>
+                <p className="text-xs text-[#475569] m-0 leading-relaxed">
+                  預設<strong>不會自動上網檢查更新</strong>（完全安靜、不主動傳送資料），個人筆記放 <code className="font-mono bg-slate-100 px-1 rounded">custom/</code> 更新時不會被蓋掉。
+                </p>
+              </div>
+            </div>
+
+            {/* 新手安全啟動提示詞 */}
+            <div className="space-y-2">
+              <div className="text-xs sm:text-sm font-bold text-[#006B54]">
+                套用到 AI 時的「新手安全啟動提示詞」（安裝完成後使用前必貼）
+              </div>
+              <CopyCodeBlock
+                label="新手安全啟動提示詞"
+                code={AI_SAFE_START_PROMPT}
+                buttonText="複製啟動提示詞"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 最省事方式：直接複製文字給 AI Agent 幫你從 GitHub 安裝 */}
+      <div
+        className="esun-card p-6 sm:p-7 space-y-3"
+        style={{ border: '2px solid #009E73', backgroundColor: '#FFFFFF' }}
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold text-white"
+            style={{ backgroundColor: '#009E73' }}
+          >
+            <Bot className="w-3.5 h-3.5" />
+            懶人推薦・一鍵複製
+          </span>
+          <span className="text-xs font-semibold text-[#006B54]">
+            不想自己打指令？直接貼給 AI Agent 幫你裝
+          </span>
+        </div>
+
+        <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
+          把這段文字貼給 AI，就能自動連上 GitHub 下載並安裝 MCP
+        </h4>
+        <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
+          如果你已經在用 <strong>Cursor、Antigravity 或 Claude Code</strong>，點右上角「複製安裝指令」，直接貼進對話框送出即可，AI 會照著安全步驟帶你安裝。
+        </p>
+
+        <CopyCodeBlock
+          label="直接複製貼給 AI Agent（自動連結 GitHub 安裝 MCP）"
+          code={AI_INSTALL_PROMPT}
+          buttonText="複製安裝指令"
+        />
+      </div>
+
+      {/* 初學者 4 步手動安裝教學 */}
       <div className="esun-card p-6 sm:p-7 space-y-6">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006B54]">
             <Terminal className="w-4 h-4 text-[#009E73]" />
-            初學者安裝教學（跟著做 4 步驟）
+            手動安裝教學（跟著做 4 步驟）
           </div>
           <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
-            從下載到接上 AI 工具，每一步都附白話解釋
+            如果你想自己動手裝，每一步也都附白話解釋
           </h4>
         </div>
 
@@ -376,11 +535,11 @@ cd esun-local-mcp-demo`}
               4
             </span>
             <h5 className="text-sm sm:text-base font-bold text-[#006B54] m-0">
-              複製「安全啟動提示詞」，親手在本機填寫 .env
+              親手在本機填寫 .env，開始模擬練習
             </h5>
           </div>
           <p className="text-xs sm:text-sm text-[#22252A] m-0 leading-relaxed">
-            開啟專案裡的{' '}
+            把專案裡的{' '}
             <a
               href={PROMPTS_URL}
               target="_blank"
@@ -389,14 +548,62 @@ cd esun-local-mcp-demo`}
             >
               AI_PROMPTS.md
             </a>{' '}
-            貼給 AI，讓它依序幫你跑 <strong>免責提醒 → 環境檢查 → 建立空白 .env → 模擬測試</strong>。
+            貼給 AI，讓它依序帶你完成 <strong>免責提醒 → 環境檢查 → 建立空白 .env → 模擬測試</strong>。
           </p>
-          <div className="flex items-start gap-2 text-xs text-[#9A3412] bg-[#FFF5F2] border border-orange-200 rounded-lg px-3 py-2">
+          <div className="flex items-start gap-2 text-xs text-[#9A3412] bg-[#FFF5F2] border border-orange-200 rounded-lg px-3 py-2 leading-relaxed">
             <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#F37021]" />
             <span>
-              <strong>記住最重要原則：</strong>帳號、密碼、憑證密碼請<strong>親自在本機編輯器填進 .env 檔</strong>，絕不要貼進 AI 對話框。預設 <code className="font-mono bg-white px-1 rounded">ESUN_MODE=SIMULATION</code>、<code className="font-mono bg-white px-1 rounded">ESUN_DRY_RUN=true</code>、<code className="font-mono bg-white px-1 rounded">ESUN_ALLOW_TRADE=false</code>、<code className="font-mono bg-white px-1 rounded">ESUN_CHECK_UPDATE=false</code>，不會自動下單也不會偷連網。
+              <strong>記住最重要原則：</strong>帳號、密碼、憑證密碼請<strong>親自在本機編輯器填進 .env 檔</strong>，絕不要貼進 AI 對話框。所有安全開關預設都會<strong>鎖定在「模擬與乾跑模式」</strong>，而且<strong>不會自動連網檢查更新</strong>（完全安靜、不會偷傳資料）。
             </span>
           </div>
+        </div>
+      </div>
+
+      {/* 進階內容：什麼是 GitHub 與簡單操作說明 */}
+      <div className="esun-card p-6 sm:p-7 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006B54]">
+              <FolderGit2 className="w-4 h-4 text-[#009E73]" />
+              進階補充・第一次接觸必看
+            </div>
+            <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
+              什麼是 GitHub？簡單 4 招操作說明
+            </h4>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
+          你可以把 <strong>GitHub</strong> 想像成<strong>「專門放程式碼的 Google 雲端硬碟」</strong>——差別在於它會清楚記住每一次修改歷史，而且大家可以直接在上面免費閱讀、下載作者整理好的範例程式與教學文件。
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {GITHUB_BASICS.map((item) => (
+            <div
+              key={item.step}
+              className="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-1.5"
+            >
+              <span className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E6F5F0] text-[#006B54]">
+                第 {item.step} 招
+              </span>
+              <div className="text-sm font-bold text-[#22252A]">
+                {item.title}
+              </div>
+              <p className="text-xs text-[#475569] m-0 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div
+          className="rounded-xl px-4 py-2.5 text-xs text-[#006B54] flex items-start gap-2"
+          style={{ backgroundColor: '#F0F9F6', border: '1px solid #A7F3D0' }}
+        >
+          <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#009E73]" />
+          <span>
+            <strong>小提示：</strong>初學者只是要下載別人分享的範例，<strong>不需要先學 Git 指令</strong>，也不用擔心不小心改壞作者的專案——你下載的都是自己電腦上的一份複本，可以安心練習！
+          </span>
         </div>
       </div>
 

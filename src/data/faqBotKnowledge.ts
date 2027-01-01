@@ -66,13 +66,13 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
   {
     id: 'mcp-update-and-custom',
     category: '資安與排錯',
-    question: 'MCP 的更新通知（ESUN_CHECK_UPDATE）與 custom/ 資料夾怎麼用？',
+    question: 'MCP 範例會自動連網檢查更新嗎？custom/ 資料夾怎麼用？',
     keywords: [
       'esun_check_update', '更新通知', '公告', 'custom', '客製化', '選股',
-      '覆蓋', '官方核心',
+      '覆蓋', '官方核心', '連網', '更新',
     ],
     answer:
-      '可隨時於 .env 切換 ESUN_CHECK_UPDATE=true|false；關閉時為零網路請求，開啟時僅單向匿名讀取公開公告。若要新增個人選股條件或濾網，請統一放進 custom/ 資料夾，避免直接改動官方核心程式造成升級覆蓋。',
+      '預設「不會自動連網檢查更新」（離線安靜、不主動傳送資料；設定名稱為 ESUN_CHECK_UPDATE=false）。只有你主動開啟時，才會單向匿名讀取公開公告。若要新增個人選股條件或濾網，請統一放進 custom/ 資料夾，避免日後更新覆蓋掉你的修改。',
     actions: [
       { type: 'scroll', label: '查看 MCP 安全檢核與 FAQ', value: '#mcp-lab' },
     ],

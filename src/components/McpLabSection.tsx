@@ -215,8 +215,8 @@ const ALL_FAQS: { category: Exclude<FaqCategory, '全部'>; q: string; a: string
   },
   {
     category: 'AI 串接 MCP 開發',
-    q: '關閉 MCP 更新通知（ESUN_CHECK_UPDATE=false）或自訂條件會有問題嗎？',
-    a: '關閉通知後平時不會發出任何更新檢查請求，若遇到重大漏洞或舊版停用，再回官方專區更新即可。若有自己的選股或濾網條件，建議統一放進 custom/ 資料夾，不要直接修改範例核心程式。',
+    q: '這個範例會自己上網檢查更新嗎？自訂條件放哪裡才不會被蓋掉？',
+    a: '預設不會自動連網檢查更新（離線安靜、不主動傳送任何資料；技術設定為 ESUN_CHECK_UPDATE=false），只有你主動開啟並查詢時才會讀取公開公告。若有自己的選股或濾網條件，請統一放進 custom/ 資料夾，就不用擔心日後更新被蓋掉。',
   },
   {
     category: '環境與資安',
