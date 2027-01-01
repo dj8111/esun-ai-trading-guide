@@ -248,6 +248,82 @@ import { FaqChatWidget } from '../components/FaqChatWidget';
               </div>
             </div>
           </div>
+
+          <!-- 進階選配：本機 MCP 範例專案掛載卡（非玉山證券官方提供） -->
+          <div class="pt-4">
+            <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900">
+                      非官方範例參考
+                    </span>
+                    <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#006B54]">
+                      預設模擬・Dry-Run・不內建 .whl
+                    </span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-[#22252A] m-0">
+                    進階選配：玉山 API 本機 MCP 安全引導範例（V2.0）
+                  </h3>
+                  <p class="text-sm text-amber-900/90 m-0 leading-relaxed">
+                    <strong>重要聲明：</strong>以下 MCP 範例專案為個人／社群教學參考，<strong>非玉山證券官方提供、建置或委託營運</strong>。使用前請先詳細閱讀專案內的 <code>README.md</code> 與資安說明；<strong>切勿將帳號、密碼或 <code>.p12</code> 憑證貼入 AI 對話框</strong>。
+                  </p>
+                </div>
+                <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                  <a
+                    href="https://github.com/dj8111/esun-local-mcp-demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-bold text-white no-underline transition-opacity hover:opacity-90"
+                    style="background-color: #009E73;"
+                  >
+                    前往 MCP 範例 GitHub →
+                  </a>
+                  <a
+                    href="#mcp-lab"
+                    class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold text-[#006B54] bg-white border border-emerald-200 no-underline hover:bg-emerald-50"
+                  >
+                    往下看 3 種開發路徑詳解 ↓
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="rounded-xl bg-white/90 border border-amber-200/80 p-3.5 space-y-1">
+                  <div class="font-bold text-[#22252A]">1. 機密零進 AI 對話框</div>
+                  <p class="text-xs text-[#64748B] m-0 leading-relaxed">
+                    <code>check_env_status</code> 只回傳 <code>true / false</code>，不會洩漏帳密或憑證原文。
+                  </p>
+                </div>
+                <div class="rounded-xl bg-white/90 border border-amber-200/80 p-3.5 space-y-1">
+                  <div class="font-bold text-[#22252A]">2. Dry-Run 防呆閘門</div>
+                  <p class="text-xs text-[#64748B] m-0 leading-relaxed">
+                    <code>propose_order_dry_run</code> 自動攔截 <code>O00014</code> 與張/股錯誤，永遠回傳 <code>executed: false</code>。
+                  </p>
+                </div>
+                <div class="rounded-xl bg-white/90 border border-amber-200/80 p-3.5 space-y-1">
+                  <div class="font-bold text-[#22252A]">3. 匿名更新 &amp; custom/ 區</div>
+                  <p class="text-xs text-[#64748B] m-0 leading-relaxed">
+                    預設 <code>ESUN_CHECK_UPDATE=false</code>（零網路請求），客製筆記統一放 <code>custom/</code> 不被覆蓋。
+                  </p>
+                </div>
+              </div>
+
+              <details class="rounded-xl bg-white/95 border border-slate-200 p-3.5">
+                <summary class="text-xs sm:text-sm font-bold text-[#006B54] cursor-pointer">
+                  點開複製：套用到 AI 時的「新手安全啟動提示詞」（使用前必貼）
+                </summary>
+                <pre class="mt-3 mb-0 p-3 rounded-lg bg-slate-900 text-slate-100 text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed">我正在使用「esun-local-mcp-demo」（個人／社群教學範例，非玉山證券官方提供）。
+請先遵守以下安全規則再開始協助我：
+1. 先呼叫 get_startup_notice，用白話說明非官方免責聲明與資安提醒。
+2. 主動詢問我是否開啟單向匿名更新公告通知（ESUN_CHECK_UPDATE）。
+3. 絕不要求我把帳密或 .p12 憑證貼進對話框；只用 check_env_status 看 true/false。
+4. 全程保持 SIMULATION、DRY_RUN=true、ESUN_ALLOW_TRADE=false。
+5. 客製筆記請引導我放 custom/，不要改動 src/esun_mcp/ 核心。
+請現在先帶我做第 1 步和第 2 步環境健檢。</pre>
+              </details>
+            </div>
+          </div>
         </div>
       </section>
 
