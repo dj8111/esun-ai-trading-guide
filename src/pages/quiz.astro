@@ -1,0 +1,30 @@
+---
+/**
+ * 30 秒客群分流問卷頁（/quiz）
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ScrollQuiz } from '../components/ScrollQuiz';
+
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="30 秒客群分流｜玉山證券 AI + API 新手村"
+  description="回答 4 道白話問題或直接切換角色標籤，找出最適合你的 AI + 玉山證券 API 學習起點。"
+  currentPath="/quiz"
+>
+  <section id="quiz-section" class="py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="text-center space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+          30 秒測出你的專屬學習起點
+        </h1>
+        <p class="text-sm sm:text-base text-[#64748B] m-0">
+          回答 4 道白話問題即可獲得推薦路線，也可以直接點擊上方身分標籤切換檢視
+        </p>
+      </div>
+
+      <ScrollQuiz client:load baseUrl={baseUrl} />
+    </div>
+  </section>
+</BaseLayout>

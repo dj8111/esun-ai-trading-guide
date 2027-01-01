@@ -1,0 +1,19 @@
+---
+/**
+ * 3 種開發路徑與 Local MCP 教學頁（/paths）
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { McpLabSection } from '../components/McpLabSection';
+---
+
+<BaseLayout
+  title="3 種開發路徑 & Local MCP｜玉山證券 AI + API 新手村"
+  description="圖解透過 API 自行開發程式、AI 輔助 API 開發與 AI 串接 MCP 開發的差別、GUI 按鈕介面與全路徑常見問題。"
+  currentPath="/paths"
+>
+  <section id="mcp-lab" class="py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <McpLabSection client:load />
+    </div>
+  </section>
+</BaseLayout>

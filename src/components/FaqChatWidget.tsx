@@ -34,10 +34,16 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
+import { withBase } from '../utils/paths';
+
+interface FaqChatWidgetProps {
+  baseUrl?: string;
+}
+
 /**
  * 右下角圓形浮動問答機器人（純前端檢索，免 API Key）
  */
-export function FaqChatWidget() {
+export function FaqChatWidget({ baseUrl = '/' }: FaqChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [showBubble, setShowBubble] = useState(true);
   const [input, setInput] = useState('');
@@ -91,9 +97,13 @@ export function FaqChatWidget() {
 
   const handleAction = async (action: FaqAction) => {
     if (action.type === 'scroll') {
-      const target = document.querySelector(action.value);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+      if (action.value.startsWith('#')) {
+        const target = document.querySelector(action.value);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        window.location.href = withBase(baseUrl, action.value);
       }
       return;
     }

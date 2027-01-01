@@ -1,0 +1,91 @@
+---
+/**
+ * 全站共用版型（BaseLayout）
+ * 提供統一的 HTML Head、頂部導覽列（Navbar）、合規免責頁尾（Footer）與右下角浮動問答機器人（FaqChatWidget）
+ */
+import '../styles/esun-theme.css';
+import { Navbar } from '../components/Navbar';
+import { FaqChatWidget } from '../components/FaqChatWidget';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title = '玉山證券 AI + API 互動式量化新手村 (個人專案)',
+  description = '不用自己敲程式碼！用 AI 對話駕馭玉山證券 API，打造專屬看盤與交易助手。',
+  currentPath = '/',
+} = Astro.props;
+
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F9FA] text-[#22252A] antialiased min-h-screen flex flex-col">
+    <!-- 頂部浮動導覽列 -->
+    <Navbar client:load currentPath={currentPath} baseUrl={baseUrl} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- 常駐合規免責聲明頁尾（Footer） -->
+    <footer class="bg-slate-900 text-slate-300 mt-10 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs sm:text-sm">
+        <div class="px-4 py-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-amber-300 font-semibold">
+          專案性質聲明：此為個人開發與教學分享專案，非玉山證券官方建置或委託營運。
+        </div>
+        <p class="m-0 text-slate-100 font-medium leading-relaxed">
+          本網站所有教學內容、AI 提示詞與模擬展示僅供程式開發教學與技術交流使用，不構成任何證券投資建議或代客操作；不同 AI 模型產出結果可能存在差異，使用者須於模擬環境充分驗證交易狀態並自行承擔實盤風險。所有真實開戶、API 權限申請與交易委託均於玉山證券官方系統執行。
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800 text-slate-400">
+          <div class="space-y-1">
+            <div class="text-slate-200 font-semibold">玉山證券 AI + API 新手村 (個人專案)</div>
+            <div class="text-xs text-slate-400">服務時間：上班日 09:00~17:00</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#discord-pending"
+              aria-disabled="true"
+              title="Discord 社群連結後續補充"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold no-underline hover:border-indigo-400"
+            >
+              <svg class="w-4 h-4 text-[#5865F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+              </svg>
+              <span>Discord（連結後續補充）</span>
+            </a>
+
+            <a
+              href="https://www.esunsec.com.tw/trading-platforms/api-trading/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#5EEAD4] no-underline hover:underline"
+            >
+              前往玉山證券官方 API 頁面 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 右下角免 API Key 問答機器人 -->
+    <FaqChatWidget client:load baseUrl={baseUrl} />
+  </body>
+</html>

@@ -41,7 +41,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '共有三條路：1.「透過 API 自行開發程式」（適合有程式基礎）；2.「AI 輔助 API 開發」（用白話請 AI 產出獨立程式）；3.「AI 串接 MCP 開發」（注意：本站提及的 Local MCP 僅為範例演示，非官方提供）。重點是後面兩項一樣可以請 AI 做出有按鈕的操作介面（GUI）進行固定介面下單，使用前請務必在模擬環境自行驗證。',
     actions: [
-      { type: 'scroll', label: '查看 3 種開發路徑流程圖解', value: '#mcp-lab' },
+      { type: 'scroll', label: '查看 3 種開發路徑流程圖解', value: '/paths' },
     ],
   },
   {
@@ -55,7 +55,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '本機 MCP 範例專案已獨立放在 GitHub（dj8111/esun-local-mcp-demo，非玉山官方提供）。請確認電腦有 Python 3.10–3.13，下載後執行 uv sync --extra dev（或使用 pip 安裝）並跑 pytest -v 檢查，再把路徑填入 mcp_config.json 或 Claude Code 即可。完整白話步驟與名詞解釋請看頁面中的安裝教學區！',
     actions: [
-      { type: 'scroll', label: '前往初學者安裝教學與名詞解釋', value: '#mcp-install' },
+      { type: 'scroll', label: '前往初學者安裝教學與名詞解釋', value: '/paths#mcp-install' },
       {
         type: 'external',
         label: '前往 GitHub：esun-local-mcp-demo',
@@ -74,7 +74,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '預設「不會自動連網檢查更新」（離線安靜、不主動傳送資料；設定名稱為 ESUN_CHECK_UPDATE=false）。只有你主動開啟時，才會單向匿名讀取公開公告。若要新增個人選股條件或濾網，請統一放進 custom/ 資料夾，避免日後更新覆蓋掉你的修改。',
     actions: [
-      { type: 'scroll', label: '查看 MCP 安全檢核與 FAQ', value: '#mcp-lab' },
+      { type: 'scroll', label: '查看 MCP 安全檢核與 FAQ', value: '/paths' },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '請立即前往玉山證券更換密碼！之後所有帳密、金鑰與 .p12 憑證路徑都只填寫在你自己電腦的 .env 檔案裡，絕不貼進任何 AI 視窗。',
     actions: [
-      { type: 'scroll', label: '查看資安紅線警告', value: '#safety-section' },
+      { type: 'scroll', label: '查看資安紅線警告', value: '/apply#safety-section' },
     ],
   },
   {
@@ -101,7 +101,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '不行喔！受限於券商金融級數位憑證（.p12）與官方 SDK 套件機制，程式必須在個人電腦（Windows / macOS / Linux）或雲端主機（VPS / Colab）運行。手機可透過「遠端桌面」或串接「Telegram 機器人」來接收通知與下達指令。',
     actions: [
-      { type: 'scroll', label: '查看第 2 屏環境邊界圖解', value: '#capabilities-section' },
+      { type: 'scroll', label: '查看第 2 屏環境邊界圖解', value: '/#capabilities-section' },
     ],
   },
   {
@@ -115,7 +115,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '共有 4 個階段：1. 至玉山 API 金鑰網站申請憑證與簽署同意書（審核約 1～3 個工作天）；2. 通過後下載「模擬測試三寶」（.p12 憑證、config.simulation.ini.example、設定模擬 IP 白名單）；3. 放進電腦資料夾交給 AI 做模擬測試；4. 確認無誤後再回官網開通正式環境。',
     actions: [
-      { type: 'scroll', label: '查看第 5 屏 4 階段路線', value: '#apply-section' },
+      { type: 'scroll', label: '查看第 5 屏 4 階段路線', value: '/apply' },
       {
         type: 'external',
         label: '前往玉山 API 申請頁',
@@ -140,7 +140,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
         value:
           '請先閱讀資料夾裡的 README.md 與 references/getting-started.md，幫我檢查電腦環境並自動建好玉山證券 API 模擬測試專案。',
       },
-      { type: 'scroll', label: '前往第 4 屏下載懶人包', value: '#demo-section' },
+      { type: 'scroll', label: '前往 AI 開發教學下載懶人包', value: '/ai-guide' },
     ],
   },
   {
@@ -154,7 +154,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '對話式 AI（如網頁版 ChatGPT / Gemini）適合討論架構，但程式需自行建置且修正時要來回複製貼上；我們最推薦「開發式 AI（Cursor / Antigravity）」，只要設定好專案資料夾與懶人包，AI 就能自動建置系統並自行排查修正錯誤！',
     actions: [
-      { type: 'scroll', label: '查看 3 種開發方式對照', value: '#capabilities-section' },
+      { type: 'scroll', label: '查看 3 種開發方式對照', value: '/#capabilities-section' },
     ],
   },
   {
@@ -168,7 +168,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '「無固定介面」是透過 AI 解析你的自然語言意圖，動態判斷要查庫存、畫圖或試算購買力，彈性最高；「固定介面」則是請 AI 預先設計好固定面板與功能按鈕（例如下單確認按鍵），每次點擊都依循固定流程作業，適合日常重複且要求零歧義的操作。',
     actions: [
-      { type: 'scroll', label: '前往第 4 屏切換體驗兩種型態', value: '#demo-section' },
+      { type: 'scroll', label: '前往第 4 屏切換體驗兩種型態', value: '/demo' },
     ],
   },
   {
@@ -188,7 +188,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
         value:
           '請一步一步教我向 @BotFather 申請 Telegram Bot Token 並取得我的 Chat ID，然後幫我寫進本機 .env 檔接上玉山到價通知。',
       },
-      { type: 'scroll', label: '查看第 4 屏場景五演示', value: '#demo-section' },
+      { type: 'scroll', label: '查看第 4 屏場景五演示', value: '/demo' },
     ],
   },
   {
@@ -201,7 +201,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '如果你同時持有 0050、00878 與台積電個股，透過「ETF 穿透分析」可由 AI 把各檔 ETF 的成分股權重拆開加總，算出你真正的個股曝險占比（例如發現台積電總占比其實高達 42%），並模擬特定事件（如台積電 -5%）對總損益的影響。',
     actions: [
-      { type: 'scroll', label: '體驗第 4 屏場景三穿透分析', value: '#demo-section' },
+      { type: 'scroll', label: '體驗第 4 屏場景三穿透分析', value: '/demo' },
     ],
   },
   {
@@ -214,7 +214,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '真實可用購買力 ＝「銀行帳戶餘額 ＋ 明日交割應收（T+1）− 今日待交割應付金額」。透過 AI 自動抓取銀行餘額與近兩日交割明細並扣除今天待扣款項，能避免誤判可用資金而發生違約交割風險。',
     actions: [
-      { type: 'scroll', label: '體驗第 4 屏場景四購買力試算', value: '#demo-section' },
+      { type: 'scroll', label: '體驗第 4 屏場景四購買力試算', value: '/demo' },
     ],
   },
   {
@@ -228,7 +228,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '開發時帳密、金鑰與 .p12 憑證僅存本機，不會被 AI 取用；但若直接透過 AI 進行下單或帳務分析，交易資料會上傳至 AI 雲端主機。若不想資料上傳，可改由 AI 開發成「固定程式」於本機獨立運行，交易隱私完全不經過 AI；同時記得搭配官方 SKILL.md / llms.txt 確認資料來源，避免 AI 幻覺。',
     actions: [
-      { type: 'scroll', label: '查看第 6 屏協作與資安說明', value: '#safety-section' },
+      { type: 'scroll', label: '查看第 6 屏協作與資安說明', value: '/apply#safety-section' },
     ],
   },
   {
@@ -242,7 +242,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '因為設定檔（config.ini / .env）、帳號密碼與 .p12 數位憑證相當於你的交易印章！若上傳託管到第三方雲端對話機器人，可能導致憑證外洩與未授權交易風險。請務必只保存在自己受控的本機電腦或私人主機中。',
     actions: [
-      { type: 'scroll', label: '查看第 6 屏資安紅線警告', value: '#safety-section' },
+      { type: 'scroll', label: '查看第 6 屏資安紅線警告', value: '/apply#safety-section' },
     ],
   },
   {
@@ -274,7 +274,7 @@ export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
     answer:
       '絕對不要直接實盤！不同 AI 模型產出的程式碼可能存在差異，每項交易功能都必須先使用 config.simulation.ini 在模擬環境中逐一確認「委託、成交、庫存」三項狀態皆正確，確認無誤後再評估小額切換正式環境。',
     actions: [
-      { type: 'scroll', label: '查看第 6 屏協作與模擬驗證', value: '#safety-section' },
+      { type: 'scroll', label: '查看第 6 屏協作與模擬驗證', value: '/apply#safety-section' },
     ],
   },
 ];

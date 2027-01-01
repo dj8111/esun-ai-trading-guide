@@ -1,0 +1,37 @@
+---
+/**
+ * AI 輔助開發教學頁（/ai-guide）
+ * 專為初學者說明如何將 AI 懶人包（esun-ai-starter-pack.zip / SKILL.md / llms.txt）提供給 AI 進行開發
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AiStarterGuide } from '../components/AiStarterGuide';
+
+const baseUrl = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="AI 輔助開發教學（懶人包）｜玉山證券 AI + API 新手村"
+  description="手把手教你把 AI 懶人包（SKILL.md / llms.txt / getting-started.md）提供給 AI 工具，用白話安全開發玉山證券 API。"
+  currentPath="/ai-guide"
+>
+  <section class="py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="text-center space-y-2 max-w-3xl mx-auto">
+        <span
+          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold"
+          style="background-color: #E6F5F0; color: #006B54;"
+        >
+          AI 輔助 API 開發實戰指南
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-bold text-[#22252A] m-0">
+          AI 輔助開發教學：把懶人包交給 AI
+        </h1>
+        <p class="text-sm sm:text-base text-[#64748B] m-0 leading-relaxed">
+          不用從零背語法！只要把整理好的 AI 懶人包交給 AI，就能依玉山官方規則幫你建好程式與固定操作介面（GUI）。
+        </p>
+      </div>
+
+      <AiStarterGuide client:load baseUrl={baseUrl} />
+    </div>
+  </section>
+</BaseLayout>

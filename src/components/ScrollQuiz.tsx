@@ -18,10 +18,16 @@ import {
   type PersonaId,
 } from '../data/quizConfig';
 
+import { withBase } from '../utils/paths';
+
 interface StoredPersonaState {
   personaId: PersonaId;
   mobileReminder: boolean;
   aiTag: string;
+}
+
+interface ScrollQuizProps {
+  baseUrl?: string;
 }
 
 /**
@@ -56,9 +62,9 @@ function resolvePersona(answers: Record<string, string>): StoredPersonaState {
 }
 
 /**
- * 第 3 屏：互動式客群分流問卷（橫向滑動 4 題 ＋ 通關煙火 ＋ 6 種身分標籤直接切換）
+ * 互動式客群分流問卷（橫向滑動 4 題 ＋ 通關煙火 ＋ 6 種身分標籤直接切換）
  */
-export function ScrollQuiz() {
+export function ScrollQuiz({ baseUrl = '/' }: ScrollQuizProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -238,7 +244,7 @@ export function ScrollQuiz() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <a
-                href={PERSONA_PROFILES[result.personaId].nextStepTarget}
+                href={withBase(baseUrl, PERSONA_PROFILES[result.personaId].nextStepTarget)}
                 className="esun-btn-cta inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold no-underline"
               >
                 {PERSONA_PROFILES[result.personaId].nextStepLabel}

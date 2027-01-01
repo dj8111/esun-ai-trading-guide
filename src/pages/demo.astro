@@ -1,0 +1,51 @@
+---
+/**
+ * AI + 玉山 API 實戰場景演示頁（/demo）
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SkillDemoPlayer } from '../components/SkillDemoPlayer';
+---
+
+<BaseLayout
+  title="AI 實戰演示｜玉山證券 AI + API 新手村"
+  description="無程式碼體驗 AI 開發出來的兩種程式型態：無固定介面（意圖解析型）與固定介面（按鈕操作型）。"
+  currentPath="/demo"
+>
+  <section id="demo-section" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+          AI + 玉山 API 實戰場景演示
+        </h1>
+        <p class="text-sm sm:text-base text-[#64748B] m-0">
+          不放繁雜程式碼！用下方切換器體驗 AI 開發出來的兩種程式型態
+        </p>
+      </div>
+
+      <!-- AI 開發出來的兩種程式型態對比 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="esun-card p-5 space-y-1.5" style="border-left: 4px solid #009E73;">
+          <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E6F5F0] text-[#006B54]">
+            型態 1｜無固定介面（意圖解析型）
+          </span>
+          <h2 class="text-base font-bold text-[#22252A] m-0">透過 AI 解析你的意圖，動態判斷功能</h2>
+          <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+            沒有固定按鈕，直接用白話說出需求，由 AI 自動判斷要呼叫查庫存、畫圖表或算購買力。
+          </p>
+        </div>
+
+        <div class="esun-card p-5 space-y-1.5" style="border-left: 4px solid #F37021;">
+          <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF4ED] text-[#C2410C]">
+            型態 2｜固定介面（按鈕操作型）
+          </span>
+          <h2 class="text-base font-bold text-[#22252A] m-0">設計固定介面與按鍵，依循固定功能作業</h2>
+          <p class="text-sm text-[#64748B] m-0 leading-relaxed">
+            透過 AI 開發核心功能時，順便請 AI 設計操作介面、按鈕，並明確指定每個按鈕對應的功能（例如下單作業），即可達成穩定且零歧義的固定介面系統。
+          </p>
+        </div>
+      </div>
+
+      <SkillDemoPlayer client:load />
+    </div>
+  </section>
+</BaseLayout>

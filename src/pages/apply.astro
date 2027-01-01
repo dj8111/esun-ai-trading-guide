@@ -1,0 +1,101 @@
+---
+/**
+ * 申請路線與資安紅線頁（/apply）
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ApplyTimeline } from '../components/ApplyTimeline';
+---
+
+<BaseLayout
+  title="申請路線與資安｜玉山證券 AI + API 新手村"
+  description="玉山證券 API 4 階段申請通關路線、AI 協作心法與不可觸碰的資安紅線。"
+  currentPath="/apply"
+>
+  <!-- 申請與模擬測試 4 階段路線 -->
+  <section id="apply-section" class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+          玉山 API 申請與模擬測試 4 階段路線
+        </h1>
+        <p class="text-sm sm:text-base text-[#64748B] m-0">
+          清楚區分「玉山官網任務」與「本地 AI 任務」，依序通關最安心
+        </p>
+      </div>
+
+      <ApplyTimeline client:load />
+    </div>
+  </section>
+
+  <!-- AI 工具協作規範與資安紅線（雙欄對照警示區） -->
+  <section id="safety-section" class="py-12 sm:py-16 bg-white/70 border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#22252A] m-0">
+          AI 協作心法與不可觸碰的資安紅線
+        </h2>
+        <p class="text-sm sm:text-base text-[#64748B] m-0">
+          讓 AI 成為最強副駕駛，同時守住帳戶與憑證安全
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          class="esun-card p-6 sm:p-7 space-y-4"
+          style="border: 2px solid #009E73; background-color: #F0F9F6;"
+        >
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#009E73] text-white">
+            AI 開發正確協作心法
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
+              <h3 class="text-base font-bold text-[#006B54] m-0">1. 規格先行（Spec-Driven）</h3>
+              <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                先與 AI 對話整理出明確規格與條件，確認後再實作。
+              </p>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
+              <h3 class="text-base font-bold text-[#006B54] m-0">2. 確認資料來源，避免 AI 幻覺</h3>
+              <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                AI 加速開發與分析，但可能編造錯誤參數；務必以官方 <code class="font-mono text-xs bg-slate-100 px-1 rounded">SKILL.md</code> / <code class="font-mono text-xs bg-slate-100 px-1 rounded">llms.txt</code> 為準，並在<strong>模擬環境逐一確認委託、成交與庫存</strong>。
+              </p>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-emerald-200 space-y-1">
+              <h3 class="text-base font-bold text-[#006B54] m-0">3. 開發成固定程式，交易資料不上雲</h3>
+              <p class="text-sm text-[#22252A] m-0 leading-relaxed">
+                帳密、金鑰與 <code class="font-mono text-xs bg-slate-100 px-1 rounded">.p12</code> 憑證僅存本機，不會被 AI 取用；但若直接請 AI 查帳或下單，交易資料仍會上傳至 AI 雲端主機。<strong>改由 AI 開發成固定程式於本機獨立運行，交易隱私完全不經過 AI。</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="esun-card p-6 sm:p-7 space-y-4"
+          style="border: 2px solid #E85D04; background-color: #FFF5F2;"
+        >
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold text-white"
+            style="background-color: #E85D04;"
+          >
+            高風險資安紅線警告
+          </div>
+
+          <h3 class="text-lg font-bold text-[#9A3412] m-0">
+            嚴禁透過第三方雲端機器人託管憑證與設定檔
+          </h3>
+
+          <p class="text-sm sm:text-base text-[#22252A] m-0 leading-relaxed">
+            <strong>不建議將 <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">config.ini</code>、<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.env</code>、帳密或 <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-orange-200">.p12</code> 憑證上傳託管給 Muse、Grok Bot 等第三方雲端機器人</strong>，避免憑證外洩與未授權交易風險。
+          </p>
+
+          <div class="bg-white rounded-xl p-3.5 border border-orange-200 text-sm text-[#9A3412] font-medium">
+            敏感憑證務必僅存放於個人受控電腦或私人主機本機。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
