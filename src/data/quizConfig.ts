@@ -27,9 +27,11 @@ export interface PersonaProfile {
   id: PersonaId;
   shortLabel: string;
   title: string;
+  recommendedPath: string;
   recommendation: string;
   nextStepLabel: string;
   nextStepTarget: string;
+  nextUpgrade: string;
   recommendedScenarioId: 'inventory-pnl' | '0050-chart' | 'telegram-monitor';
 }
 
@@ -112,60 +114,72 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-/** 6 大客群推薦路線對照 */
+/** 6 大客群推薦路線對照（對齊 MCP / API 分流規劃） */
 export const PERSONA_PROFILES: Record<PersonaId, PersonaProfile> = {
   'understand-concept': {
     id: 'understand-concept',
-    shortLabel: '1. 想了解程式交易',
-    title: '1. 想了解程式交易',
-    recommendation: '建議先觀看第 4 屏的 AI 實戰演示與白話短片，輕鬆理解 AI 如何幫你接手看盤與查帳。',
-    nextStepLabel: '觀看第 4 屏互動演示',
-    nextStepTarget: '#demo-section',
+    shortLabel: '1. 沒寫過程式、想先體驗',
+    title: '1. 沒寫過程式、想先體驗看看',
+    recommendedPath: '本機 MCP 操作',
+    recommendation: '建議先從「MCP 實驗室」看懂對話式助手的 5 步健檢流程，免寫程式也能安全體驗白話查報價與查帳。',
+    nextStepLabel: '先走 MCP 5 步健檢，安全體驗白話查帳',
+    nextStepTarget: '#mcp-lab',
+    nextUpgrade: '熟悉後再轉向「AI 輔助寫 API」',
     recommendedScenarioId: 'inventory-pnl',
   },
   'code-no-idea': {
     id: 'code-no-idea',
-    shortLabel: '2. 有基礎，不知怎麼入門',
-    title: '2. 有程式基礎，不知怎麼入門',
-    recommendation: '直接下載第 4 屏的 llms.txt 懶人包，並前往第 5 屏向玉山官方申請模擬測試金鑰。',
-    nextStepLabel: '前往第 5 屏申請模擬金鑰',
-    nextStepTarget: '#apply-section',
+    shortLabel: '2. 有程式基礎、剛接觸 API',
+    title: '2. 有程式基礎、剛接觸金融 API',
+    recommendedPath: 'AI 輔助寫 API（Skill / llms.txt）',
+    recommendation: '直接套用官方文件規則與 Sandbox 四步驗證範本（查報價 → 模擬下單 → 查成交庫存 → 刪單），快速上手玉山 API。',
+    nextStepLabel: '直接套用官方文件規則與 Sandbox 四步驗證範本',
+    nextStepTarget: '#mcp-lab',
+    nextUpgrade: '進階可將個人查詢包裝進 custom/ 擴充區',
     recommendedScenarioId: '0050-chart',
   },
   'nocode-has-idea': {
     id: 'nocode-has-idea',
-    shortLabel: '3. 沒基礎，但有想法',
-    title: '3. 沒程式基礎，但有想法',
-    recommendation: '不用手寫程式！先透過對話把你的想法整理成規格書（見第 6 屏），再放入懶人包請 AI 執行。',
-    nextStepLabel: '查看第 6 屏規格先行心法',
+    shortLabel: '3. 沒基礎、有明確想法',
+    title: '3. 沒有程式基礎、但有明確策略想法',
+    recommendedPath: 'AI 輔助寫 API（Skill / llms.txt）',
+    recommendation: '不用手寫程式！先用 Spec-Driven 把商品、進出場條件與風控上限寫成規格，再交給 AI 搭配 Skill／llms.txt 產生程式。',
+    nextStepLabel: '先用 Spec-Driven 把想法寫成規格，交給 AI 產生程式',
     nextStepTarget: '#safety-section',
+    nextUpgrade: '可搭配 MCP 做日常環境健檢與帳務快查',
     recommendedScenarioId: '0050-chart',
   },
   'code-has-idea': {
     id: 'code-has-idea',
-    shortLabel: '4. 有想法有程式基礎',
-    title: '4. 有想法有程式基礎',
-    recommendation: '建議下載完整 SKILL.md 技能包，重點關注模擬環境的全狀態驗證與下單風控保護。',
-    nextStepLabel: '下載完整技能包並看示範',
-    nextStepTarget: '#demo-section',
+    shortLabel: '4. 有程式基礎、有明確策略',
+    title: '4. 有程式基礎、也有明確策略',
+    recommendedPath: '純 API 開發',
+    recommendation: '直接查看 API 開發路徑與查詢頻率、DRY_RUN／SIMULATION 風控檢核清單，打造能獨立排程執行的程式。',
+    nextStepLabel: '直接查看 API 開發路徑與頻率／風控檢核清單',
+    nextStepTarget: '#mcp-lab',
+    nextUpgrade: '需要對話快查時可另外掛接本機 MCP',
     recommendedScenarioId: 'telegram-monitor',
   },
   'nocode-no-idea': {
     id: 'nocode-no-idea',
-    shortLabel: '5. 沒基礎沒想法',
-    title: '5. 沒基礎沒想法',
-    recommendation: '先從第 4 屏的 3 個現成入門場景（損益分析、0050 走勢圖、Telegram 通知）挑一個照著體驗。',
-    nextStepLabel: '立即體驗 3 大現成場景',
-    nextStepTarget: '#demo-section',
+    shortLabel: '5. 沒程式也沒想法',
+    title: '5. 沒程式也沒想法、想先找方向',
+    recommendedPath: '本機 MCP 操作',
+    recommendation: '從零開始最推薦先用本機 MCP 體驗「查報價 → 模擬提案」流程，再看看下方 3 大入門實戰場景找靈感。',
+    nextStepLabel: '從零開始體驗「查報價 → 模擬提案」流程',
+    nextStepTarget: '#mcp-lab',
+    nextUpgrade: '透過互動教學累積策略靈感後再學寫 API',
     recommendedScenarioId: '0050-chart',
   },
   'just-browsing': {
     id: 'just-browsing',
-    shortLabel: '6. 路過看看',
-    title: '6. 路過看看',
-    recommendation: '不強迫填寫測驗！直接前往第 4 屏體驗 AI 打字機互動演示，30 秒看懂能做什麼。',
-    nextStepLabel: '直接看第 4 屏打字機演示',
-    nextStepTarget: '#demo-section',
+    shortLabel: '6. 單純逛逛、搞懂概念',
+    title: '6. 單純逛逛、想先搞懂概念',
+    recommendedPath: '本機 MCP 操作',
+    recommendation: '不強迫填寫測驗！先看「MCP 實驗室」的費曼白話比喻與 MCP 優缺點比較，30 秒搞懂 API 跟 MCP 差在哪。',
+    nextStepLabel: '看費曼比喻與 MCP 優缺點比較',
+    nextStepTarget: '#mcp-lab',
+    nextUpgrade: '決定要寫策略時再查看 API 教學',
     recommendedScenarioId: 'inventory-pnl',
   },
 };

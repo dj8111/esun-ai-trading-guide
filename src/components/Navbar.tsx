@@ -48,6 +48,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: '能力與環境', href: '#capabilities-section' },
+    { label: 'MCP 實驗室', href: '#mcp-lab' },
     { label: '客群分流', href: '#quiz-section' },
     { label: 'AI 實戰演示', href: '#demo-section' },
     { label: '申請通關路線', href: '#apply-section' },

@@ -198,9 +198,26 @@ export function ScrollQuiz() {
           </div>
 
           <div className="p-6 space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold"
+                style={{ backgroundColor: '#E6F5F0', color: '#006B54' }}
+              >
+                推薦路徑：{PERSONA_PROFILES[result.personaId].recommendedPath}
+              </span>
+            </div>
+
             <p className="text-base text-[#22252A] m-0 leading-relaxed">
               {PERSONA_PROFILES[result.personaId].recommendation}
             </p>
+
+            <div
+              className="rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#006B54] font-medium"
+              style={{ backgroundColor: '#F0F9F6', border: '1px solid #A7F3D0' }}
+            >
+              <strong>進階升級方向：</strong>
+              {PERSONA_PROFILES[result.personaId].nextUpgrade}
+            </div>
 
             {result.mobileReminder && (
               <div

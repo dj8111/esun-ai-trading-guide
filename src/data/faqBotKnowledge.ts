@@ -20,6 +20,7 @@ export interface FaqKnowledgeEntry {
 
 /** 對話視窗頂部顯示的熱門快捷問題 */
 export const QUICK_FAQ_QUESTIONS: string[] = [
+  'API 跟本機 MCP 差在哪？',
   '只用手機可以跑嗎？',
   '申請 API 要幾天？需要準備什麼？',
   'Telegram 機器人怎麼綁定？',
@@ -29,6 +30,47 @@ export const QUICK_FAQ_QUESTIONS: string[] = [
 ];
 
 export const FAQ_KNOWLEDGE_BASE: FaqKnowledgeEntry[] = [
+  {
+    id: 'mcp-vs-api',
+    category: 'AI開發',
+    question: 'API 跟本機 MCP 差在哪？新手該先用哪一個？',
+    keywords: [
+      'mcp', 'api', '差別', '比較', '哪一個', '選路', '廚房', '助手', 'token',
+      '額度', '成本', '提案', 'propose_order_dry_run',
+    ],
+    answer:
+      '把 API 當作「標準廚房與食譜」，程式架好就能每天自動獨立跑、速度最快且零額外 AI 成本；把本機 MCP 當作「站在旁邊的聰明助手」，可用白話查報價、查帳與產生模擬提案，但每次呼叫會消耗 AI 額度。新手建議先用本機 MCP 健檢與體驗流程，有固定策略後再改走「AI 輔助寫 API」。',
+    actions: [
+      { type: 'scroll', label: '前往 MCP 實驗室看完整對照表', value: '#mcp-lab' },
+    ],
+  },
+  {
+    id: 'mcp-update-and-custom',
+    category: '資安與排錯',
+    question: 'MCP 的更新通知（ESUN_CHECK_UPDATE）與 custom/ 資料夾怎麼用？',
+    keywords: [
+      'esun_check_update', '更新通知', '公告', 'custom', '客製化', '選股',
+      '覆蓋', '官方核心',
+    ],
+    answer:
+      '可隨時於 .env 切換 ESUN_CHECK_UPDATE=true|false；關閉時為零網路請求，開啟時僅單向匿名讀取公開公告。若要新增個人選股條件或濾網，請統一放進 custom/ 資料夾，避免直接改動官方核心程式造成升級覆蓋。',
+    actions: [
+      { type: 'scroll', label: '查看 MCP 安全檢核與 FAQ', value: '#mcp-lab' },
+    ],
+  },
+  {
+    id: 'mcp-password-pasted',
+    category: '資安與排錯',
+    question: '不小心把交易密碼貼進 AI 對話框怎麼辦？',
+    keywords: [
+      '不小心', '貼進', '對話框', '交易密碼', '外洩', '換密碼',
+    ],
+    answer:
+      '請立即前往玉山證券更換密碼！之後所有帳密、金鑰與 .p12 憑證路徑都只填寫在你自己電腦的 .env 檔案裡，絕不貼進任何 AI 視窗。',
+    actions: [
+      { type: 'scroll', label: '查看資安紅線警告', value: '#safety-section' },
+    ],
+  },
   {
     id: 'device-mobile',
     category: '設備限制',
