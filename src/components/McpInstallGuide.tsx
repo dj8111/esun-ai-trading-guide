@@ -8,6 +8,7 @@ import {
   Download,
   ExternalLink,
   FolderGit2,
+  FolderOpen,
   Info,
   ShieldCheck,
   Terminal,
@@ -18,17 +19,15 @@ const PROMPTS_URL = `${REPO_URL}/blob/main/AI_PROMPTS.md`;
 const ESUN_PREREQ_URL =
   'https://www.esunsec.com.tw/trading-platforms/api-trading/docs/prerequisites/';
 
-const AI_INSTALL_PROMPT = `請幫我從 GitHub 下載並安裝玉山 API 本機 MCP 範例專案：
-${REPO_URL}
-
-（提醒：這是個人／社群教學範例，非玉山證券官方提供。）
-請依序幫我完成：
-1. 先下載（git clone）專案到我指定的資料夾，並幫我檢查電腦是否有 Python 3.10～3.13。
-2. 優先使用 uv（若沒有則改用 pip 建立 .venv 虛擬環境）安裝套件並執行 pytest -v 安全測試。
-3. 幫我設定這個 AI 工具的 MCP 連線（mcp_config.json 或 claude mcp add）。
-4. 提醒我玉山官方 SDK（.whl）必須自行去玉山證券官網下載，不要從不明來源安裝。
-5. 全程保持「模擬模式＋乾跑模式＋禁止真實下單」，且預設不要自動連網檢查更新。
-6. 絕不要求我把帳號、密碼或 .p12 憑證貼進對話框；請引導我親自在本機編輯器填寫 .env。`;
+const AI_INSTALL_PROMPT = `幫我安裝 ${REPO_URL} 的 MCP 專案內容。
+請先遵守以下安全規則再開始協助我：
+1. 第一步先呼叫 get_startup_notice，並用白話跟我確認非官方範例聲明與資安提醒。
+2. 主動詢問我：「是否開啟單向匿名更新公告通知（ESUN_CHECK_UPDATE）？」不要擅自決定。
+3. 絕不要求我把帳號、密碼、.p12 憑證密碼或 config.ini 原文貼進對話框；只允許透過 check_env_status 查看 true/false 狀態。
+4. 預設全程保持 ESUN_MODE=SIMULATION、ESUN_DRY_RUN=true、ESUN_ALLOW_TRADE=false。
+5. 若我想加個人筆記或自訂提示，請引導我放在 custom/ 資料夾，不要修改 src/esun_mcp/ 核心。
+6. 下單練習一律使用 propose_order_dry_run，並幫我確認張數／股數單位與 O00014 規則。
+請現在先帶我走第 1 步和第 2 步環境健檢。`;
 
 const AI_SAFE_START_PROMPT = `我正在使用「esun-local-mcp-demo」（個人／社群教學範例，非玉山證券官方提供）。
 請先遵守以下安全規則再開始協助我：
@@ -53,7 +52,7 @@ const GITHUB_BASICS = [
   {
     step: '03',
     title: '交給 AI 或指令下載（git clone）',
-    desc: '只要把專案網址貼給 AI Agent（用上面的「一鍵複製安裝提示詞」），AI 就能自動幫你把檔案抓到電腦裡。',
+    desc: '只要把專案網址貼給 AI Agent（用上面的「一鍵複製安裝文字」），AI 就能自動幫你把檔案抓到電腦裡。',
   },
   {
     step: '04',
@@ -63,6 +62,10 @@ const GITHUB_BASICS = [
 ];
 
 const GLOSSARY_ITEMS = [
+  {
+    term: 'AI Agent（開發式 AI）',
+    plain: '像 Cursor、Antigravity、Claude Code 這類工具，不只會聊天，還可以幫你打開資料夾、下載檔案、自動檢查環境與安裝套件。',
+  },
   {
     term: 'GitHub / Clone',
     plain: '程式碼的雲端資料夾。「Clone」就是把整個範例專案下載到自己電腦；不想用指令也可以直接點綠色 Code → Download ZIP 解壓縮。',
@@ -106,10 +109,6 @@ const GLOSSARY_ITEMS = [
   {
     term: '不會自動連網檢查更新',
     plain: '專案設定預設是離線安靜模式（不會自己上網回報或傳送資料；技術名稱為 ESUN_CHECK_UPDATE=false）。需要檢查新版公告時再手動開啟即可。',
-  },
-  {
-    term: 'pytest / Token',
-    plain: 'pytest 是自動檢查工具，跑完看到綠燈（passed）代表安裝正確；Token 是 AI 對話用量額度，做成獨立程式後就不會消耗。',
   },
 ];
 
@@ -166,11 +165,12 @@ function CopyCodeBlock({
 }
 
 /**
- * esun-local-mcp-demo 連結、預設收合之「進階選配（V2.0）」區塊、
- * AI Agent 一鍵安裝提示詞、初學者安裝教學、GitHub 入門與專有名詞小辭典
+ * esun-local-mcp-demo 連結、AI Agent 一鍵複製安裝文字、預設收合之「進階選配（V2.0）」與「手動安裝」區塊、
+ * GitHub 入門與專有名詞小辭典
  */
 export function McpInstallGuide() {
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [manualOpen, setManualOpen] = useState(false);
   const [installMethod, setInstallMethod] = useState<'uv' | 'pip'>('uv');
   const [aiClient, setAiClient] = useState<'claude' | 'cursor'>('cursor');
 
@@ -228,14 +228,15 @@ pytest -v`;
             </div>
 
             <h3 className="text-xl sm:text-2xl font-bold text-[#22252A] m-0">
-              想動手試試看？前往{' '}
-              <code className="font-mono text-base sm:text-xl bg-white px-2 py-0.5 rounded border border-emerald-200 text-[#006B54]">
-                dj8111/esun-local-mcp-demo
-              </code>
+              想動手試試看 local mcp 嗎？
             </h3>
 
             <p className="text-xs sm:text-sm text-[#22252A] m-0 leading-relaxed max-w-2xl">
-              這個範例專案已獨立放在 GitHub，與教學網站分開管理，避免把你的本機設定檔或憑證誤傳到網站專案。專案<strong>不包含</strong>官方 <code className="font-mono text-xs bg-white px-1 rounded">.whl</code> 套件與任何真實帳密。
+              範例專案已獨立放在 GitHub（
+              <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-[#006B54]">
+                dj8111/esun-local-mcp-demo
+              </code>
+              ），與教學網站分開管理，避免把本機設定檔或憑證誤傳到網站專案。專案<strong>不包含</strong>官方 <code className="font-mono text-xs bg-white px-1 rounded">.whl</code> 套件與任何真實帳密。
             </p>
           </div>
 
@@ -286,7 +287,7 @@ pytest -v`;
             <div className="text-xs text-amber-900/80">
               {advancedOpen
                 ? '點擊收合安全特色說明與啟動提示詞'
-                : '點選展開查看 3 大安全保護機制、AI 一鍵安裝文字與新手安全啟動提示詞'}
+                : '點選展開查看 3 大安全保護機制與新手安全啟動提示詞'}
             </div>
           </div>
 
@@ -340,9 +341,9 @@ pytest -v`;
         )}
       </div>
 
-      {/* 最省事方式：直接複製文字給 AI Agent 幫你從 GitHub 安裝 */}
+      {/* 超簡單安裝方式：透過 AI Agent 一鍵貼上即可自動安裝 */}
       <div
-        className="esun-card p-6 sm:p-7 space-y-3"
+        className="esun-card p-6 sm:p-7 space-y-4"
         style={{ border: '2px solid #009E73', backgroundColor: '#FFFFFF' }}
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -351,226 +352,174 @@ pytest -v`;
             style={{ backgroundColor: '#009E73' }}
           >
             <Bot className="w-3.5 h-3.5" />
-            懶人推薦・一鍵複製
+            最簡單安裝方式
           </span>
           <span className="text-xs font-semibold text-[#006B54]">
-            不想自己打指令？直接貼給 AI Agent 幫你裝
+            不用背指令！交給 AI Agent 自動判斷並完成安裝
           </span>
         </div>
 
         <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
-          把這段文字貼給 AI，就能自動連上 GitHub 下載並安裝 MCP
+          只要 2 個動作，把下面文字貼給 AI Agent 就搞定
         </h4>
-        <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
-          如果你已經在用 <strong>Cursor、Antigravity 或 Claude Code</strong>，點右上角「複製安裝指令」，直接貼進對話框送出即可，AI 會照著安全步驟帶你安裝。
-        </p>
 
-        <CopyCodeBlock
-          label="直接複製貼給 AI Agent（自動連結 GitHub 安裝 MCP）"
-          code={AI_INSTALL_PROMPT}
-          buttonText="複製安裝指令"
-        />
-      </div>
-
-      {/* 初學者 4 步手動安裝教學 */}
-      <div className="esun-card p-6 sm:p-7 space-y-6">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006B54]">
-            <Terminal className="w-4 h-4 text-[#009E73]" />
-            手動安裝教學（跟著做 4 步驟）
-          </div>
-          <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
-            如果你想自己動手裝，每一步也都附白話解釋
-          </h4>
-        </div>
-
-        {/* Step 1: 下載專案與準備環境 */}
-        <div className="rounded-xl p-4 sm:p-5 bg-slate-50 border border-slate-200 space-y-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-full bg-[#009E73] text-white text-xs font-bold flex items-center justify-center shrink-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div className="rounded-xl p-3.5 bg-[#F0F9F6] border border-emerald-200 flex items-start gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-[#009E73] text-white text-xs font-bold flex items-center justify-center shrink-0">
               1
             </span>
-            <h5 className="text-sm sm:text-base font-bold text-[#22252A] m-0">
-              先準備 Python（3.10～3.13）並下載範例專案
-            </h5>
+            <div className="space-y-0.5">
+              <div className="font-bold text-[#006B54] flex items-center gap-1.5">
+                <FolderOpen className="w-4 h-4 shrink-0" />
+                打開 AI Agent 並指定資料夾
+              </div>
+              <p className="text-xs text-[#22252A] m-0 leading-relaxed">
+                開啟 <strong>Cursor、Antigravity 或 Claude Code</strong>，選擇一個你要放這個範例的空白資料夾。
+              </p>
+            </div>
           </div>
-          <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
-            到{' '}
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#006B54] font-semibold underline"
-            >
-              GitHub 專案頁
-            </a>{' '}
-            點綠色 <strong>Code → Download ZIP</strong> 解壓縮到你的電腦資料夾；如果電腦有裝 Git，也可以直接在終端機貼上下方指令下載（Clone）：
-          </p>
-          <CopyCodeBlock
-            label="下載專案並進入資料夾"
-            code={`git clone https://github.com/dj8111/esun-local-mcp-demo.git
-cd esun-local-mcp-demo`}
-          />
-          <p className="text-xs text-[#64748B] m-0">
-            小提醒：玉山官方 Python SDK（<code className="font-mono bg-white px-1 rounded">.whl</code>）請另外到{' '}
+
+          <div className="rounded-xl p-3.5 bg-[#F0F9F6] border border-emerald-200 flex items-start gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-[#009E73] text-white text-xs font-bold flex items-center justify-center shrink-0">
+              2
+            </span>
+            <div className="space-y-0.5">
+              <div className="font-bold text-[#006B54] flex items-center gap-1.5">
+                <Copy className="w-4 h-4 shrink-0" />
+                複製下方文字貼進對話框
+              </div>
+              <p className="text-xs text-[#22252A] m-0 leading-relaxed">
+                AI 會自動連到 GitHub、判斷你的電腦環境並完成安裝與安全檢查，全程帶你一步步確認。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <CopyCodeBlock
+          label="直接複製貼給 AI Agent（自動連結 GitHub 安裝與健檢）"
+          code={AI_INSTALL_PROMPT}
+          buttonText="一鍵複製文字"
+        />
+
+        <div className="flex items-start gap-2 text-xs text-[#9A3412] bg-[#FFF5F2] border border-orange-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
+          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#F37021]" />
+          <span>
+            <strong>重要提醒：</strong>玉山官方 Python SDK（<code className="font-mono bg-white px-1 rounded">.whl</code>）請務必自行到{' '}
             <a
               href={ESUN_PREREQ_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#006B54] font-semibold underline"
+              className="text-[#9A3412] font-bold underline"
             >
               玉山證券官方事前準備頁
             </a>{' '}
-            下載，切勿安裝來路不明的套件。
-          </p>
+            下載，帳號與密碼也請<strong>親自填在本機 <code className="font-mono bg-white px-1 rounded">.env</code> 檔</strong>，絕不貼進任何 AI 對話框。
+          </span>
         </div>
 
-        {/* Step 2: 安裝套件並跑安全檢查 */}
-        <div className="rounded-xl p-4 sm:p-5 bg-slate-50 border border-slate-200 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[#009E73] text-white text-xs font-bold flex items-center justify-center shrink-0">
-                2
-              </span>
-              <h5 className="text-sm sm:text-base font-bold text-[#22252A] m-0">
-                安裝必要工具並跑一次安全檢查（pytest）
-              </h5>
-            </div>
-
-            <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setInstallMethod('uv')}
-                className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
-                style={{
-                  backgroundColor: installMethod === 'uv' ? '#009E73' : 'transparent',
-                  color: installMethod === 'uv' ? '#FFFFFF' : '#64748B',
-                }}
-              >
-                uv（推薦）
-              </button>
-              <button
-                type="button"
-                onClick={() => setInstallMethod('pip')}
-                className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
-                style={{
-                  backgroundColor: installMethod === 'pip' ? '#009E73' : 'transparent',
-                  color: installMethod === 'pip' ? '#FFFFFF' : '#64748B',
-                }}
-              >
-                pip（傳統方式）
-              </button>
-            </div>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
-            {installMethod === 'uv'
-              ? 'uv 是目前最省事的 Python 安裝工具，會自動幫你建立獨立的虛擬環境並裝好套件。最後一行 pytest 會幫你確認 4 項安全測試是否全部通過。'
-              : '如果電腦沒裝 uv，也可以改用 Python 內建的 pip。先建立並進入 .venv 虛擬環境（獨立小房間），再安裝並跑 pytest 安全測試。'}
-          </p>
-
-          <CopyCodeBlock
-            label={installMethod === 'uv' ? '使用 uv 安裝與測試（推薦）' : '使用 pip 安裝與測試'}
-            code={installMethod === 'uv' ? uvCommands : pipCommands}
-          />
-        </div>
-
-        {/* Step 3: 接上 AI 工具 */}
-        <div className="rounded-xl p-4 sm:p-5 bg-slate-50 border border-slate-200 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[#009E73] text-white text-xs font-bold flex items-center justify-center shrink-0">
-                3
-              </span>
-              <h5 className="text-sm sm:text-base font-bold text-[#22252A] m-0">
-                把這個小幫手接上你的 AI 工具
-              </h5>
-            </div>
-
-            <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setAiClient('cursor')}
-                className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
-                style={{
-                  backgroundColor: aiClient === 'cursor' ? '#006B54' : 'transparent',
-                  color: aiClient === 'cursor' ? '#FFFFFF' : '#64748B',
-                }}
-              >
-                Cursor / Antigravity
-              </button>
-              <button
-                type="button"
-                onClick={() => setAiClient('claude')}
-                className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
-                style={{
-                  backgroundColor: aiClient === 'claude' ? '#006B54' : 'transparent',
-                  color: aiClient === 'claude' ? '#FFFFFF' : '#64748B',
-                }}
-              >
-                Claude Code
-              </button>
-            </div>
-          </div>
-
-          <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
-            {aiClient === 'cursor'
-              ? '打開工具的 MCP 設定檔（mcp_config.json），貼上下方設定。記得把「/你的實際路徑/esun-local-mcp-demo」換成你電腦上的真實資料夾位置（Windows 請把反斜線 \\ 改成斜線 / 或雙反斜線 \\\\）。'
-              : '在終端機貼上下方指令即可註冊。記得把「/你的實際路徑/esun-local-mcp-demo」換成你電腦上的真實資料夾位置。'}
-          </p>
-
-          <CopyCodeBlock
-            label={aiClient === 'cursor' ? 'mcp_config.json 設定範例' : 'Claude Code 註冊指令'}
-            code={aiClient === 'cursor' ? cursorJson : claudeCmd}
-          />
-        </div>
-
-        {/* Step 4: 安全啟動與親填 .env */}
-        <div
-          className="rounded-xl p-4 sm:p-5 space-y-2.5"
-          style={{ backgroundColor: '#F0F9F6', border: '1.5px solid #A7F3D0' }}
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-full bg-[#006B54] text-white text-xs font-bold flex items-center justify-center shrink-0">
-              4
+        {/* 預設收合：想自己手動下指令安裝的人可展開 */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setManualOpen((prev) => !prev)}
+            aria-expanded={manualOpen}
+            className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer hover:bg-slate-100 transition-colors"
+          >
+            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#475569]">
+              <Terminal className="w-4 h-4 text-[#009E73]" />
+              想自己動手打指令安裝？點此展開手動步驟（選用）
             </span>
-            <h5 className="text-sm sm:text-base font-bold text-[#006B54] m-0">
-              親手在本機填寫 .env，開始模擬練習
-            </h5>
-          </div>
-          <p className="text-xs sm:text-sm text-[#22252A] m-0 leading-relaxed">
-            把專案裡的{' '}
-            <a
-              href={PROMPTS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#006B54] font-semibold underline"
-            >
-              AI_PROMPTS.md
-            </a>{' '}
-            貼給 AI，讓它依序帶你完成 <strong>免責提醒 → 環境檢查 → 建立空白 .env → 模擬測試</strong>。
-          </p>
-          <div className="flex items-start gap-2 text-xs text-[#9A3412] bg-[#FFF5F2] border border-orange-200 rounded-lg px-3 py-2 leading-relaxed">
-            <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#F37021]" />
-            <span>
-              <strong>記住最重要原則：</strong>帳號、密碼、憑證密碼請<strong>親自在本機編輯器填進 .env 檔</strong>，絕不要貼進 AI 對話框。所有安全開關預設都會<strong>鎖定在「模擬與乾跑模式」</strong>，而且<strong>不會自動連網檢查更新</strong>（完全安靜、不會偷傳資料）。
-            </span>
-          </div>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                manualOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {manualOpen && (
+            <div className="px-4 pb-4 pt-2 border-t border-slate-200 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-[#22252A]">
+                  1. 下載後安裝套件並跑測試（pytest）：
+                </span>
+                <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setInstallMethod('uv')}
+                    className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: installMethod === 'uv' ? '#009E73' : 'transparent',
+                      color: installMethod === 'uv' ? '#FFFFFF' : '#64748B',
+                    }}
+                  >
+                    uv（推薦）
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInstallMethod('pip')}
+                    className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: installMethod === 'pip' ? '#009E73' : 'transparent',
+                      color: installMethod === 'pip' ? '#FFFFFF' : '#64748B',
+                    }}
+                  >
+                    pip
+                  </button>
+                </div>
+              </div>
+              <CopyCodeBlock
+                label={installMethod === 'uv' ? '使用 uv 安裝與測試' : '使用 pip 安裝與測試'}
+                code={installMethod === 'uv' ? uvCommands : pipCommands}
+              />
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="text-xs font-bold text-[#22252A]">
+                  2. 接上你的 AI 工具：
+                </span>
+                <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setAiClient('cursor')}
+                    className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: aiClient === 'cursor' ? '#006B54' : 'transparent',
+                      color: aiClient === 'cursor' ? '#FFFFFF' : '#64748B',
+                    }}
+                  >
+                    Cursor / Antigravity
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAiClient('claude')}
+                    className="px-3 py-1 rounded-md border-0 cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: aiClient === 'claude' ? '#006B54' : 'transparent',
+                      color: aiClient === 'claude' ? '#FFFFFF' : '#64748B',
+                    }}
+                  >
+                    Claude Code
+                  </button>
+                </div>
+              </div>
+              <CopyCodeBlock
+                label={aiClient === 'cursor' ? 'mcp_config.json 設定範例' : 'Claude Code 註冊指令'}
+                code={aiClient === 'cursor' ? cursorJson : claudeCmd}
+              />
+            </div>
+          )}
         </div>
       </div>
 
       {/* 進階內容：什麼是 GitHub 與簡單操作說明 */}
       <div className="esun-card p-6 sm:p-7 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006B54]">
-              <FolderGit2 className="w-4 h-4 text-[#009E73]" />
-              進階補充・第一次接觸必看
-            </div>
-            <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
-              什麼是 GitHub？簡單 4 招操作說明
-            </h4>
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006B54]">
+            <FolderGit2 className="w-4 h-4 text-[#009E73]" />
+            進階補充・第一次接觸必看
           </div>
+          <h4 className="text-lg sm:text-xl font-bold text-[#22252A] m-0">
+            什麼是 GitHub？簡單 4 招操作說明
+          </h4>
         </div>
 
         <p className="text-xs sm:text-sm text-[#475569] m-0 leading-relaxed">
