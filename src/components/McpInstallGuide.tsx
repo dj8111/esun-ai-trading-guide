@@ -286,8 +286,8 @@ pytest -v`;
             </div>
             <div className="text-xs text-amber-900/80">
               {advancedOpen
-                ? '點擊收合安全特色說明與啟動提示詞'
-                : '點選展開查看 3 大安全保護機制與新手安全啟動提示詞'}
+                ? '點擊收合安全特色、一鍵安裝文字與手動安裝步驟'
+                : '點選展開查看 3 大安全保護機制、AI 一鍵安裝文字與手動安裝教學'}
             </div>
           </div>
 
@@ -337,15 +337,12 @@ pytest -v`;
                 buttonText="複製啟動提示詞"
               />
             </div>
-          </div>
-        )}
-      </div>
 
-      {/* 超簡單安裝方式：透過 AI Agent 一鍵貼上即可自動安裝 */}
-      <div
-        className="esun-card p-6 sm:p-7 space-y-4"
-        style={{ border: '2px solid #009E73', backgroundColor: '#FFFFFF' }}
-      >
+            {/* 超簡單安裝方式：透過 AI Agent 一鍵貼上即可自動安裝 */}
+            <div
+              className="esun-card p-6 sm:p-7 space-y-4"
+              style={{ border: '2px solid #009E73', backgroundColor: '#FFFFFF' }}
+            >
         <div className="flex flex-wrap items-center gap-2">
           <span
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold text-white"
@@ -508,6 +505,9 @@ pytest -v`;
             </div>
           )}
         </div>
+      </div>
+          </div>
+        )}
       </div>
 
       {/* 進階內容：什麼是 GitHub 與簡單操作說明 */}
